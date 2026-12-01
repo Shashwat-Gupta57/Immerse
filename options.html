@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Immerse Settings</title>
+<style>
+  :root { color-scheme: dark; --bg: #131315; --surface: #1c1c1f; --line: #2c2c31; --fg: #ececf1; --muted: #9a9aa3; --c1: #8ab4f8; --ok: #34d399; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 14px "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 24px 64px; }
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+  h1 { font-size: 24px; margin: 0; font-weight: 650; letter-spacing: -.01em; }
+  h1 span { color: var(--c1); }
+  .sub { color: var(--muted); margin: 0 0 28px; }
+  h2 { font-size: 16px; margin: 0 0 4px; font-weight: 600; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-bottom: 20px; }
+  .card > p.hint { color: var(--muted); margin: 0 0 16px; font-size: 13px; }
+  .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 4px; }
+
+  button, select, input[type="number"], input[type="text"] {
+    font: inherit; color: var(--fg); background: rgba(255, 255, 255, .05); border: 1px solid var(--line); border-radius: 8px;
+  }
+  button { padding: 7px 14px; cursor: pointer; white-space: nowrap; }
+  button:hover { background: rgba(255, 255, 255, .1); }
+  button.accent { background: color-mix(in srgb, var(--c1) 22%, transparent); border-color: color-mix(in srgb, var(--c1) 45%, transparent); }
+  button.danger { color: #f28b82; }
+  :is(button, select, input, textarea):focus-visible { outline: 2px solid var(--c1); outline-offset: 2px; }
+  input[type="checkbox"] { accent-color: var(--c1); width: 16px; height: 16px; margin: 0; cursor: pointer; }
+  input[type="number"] { width: 58px; padding: 4px 6px; }
+  label.opt { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; white-space: nowrap; }
+
+  .add { display: flex; gap: 8px; margin-bottom: 14px; }
+  .add input { flex: 1; padding: 9px 12px; }
+  .err { color: #f28b82; font-size: 13px; margin: -6px 0 12px; }
+
+  .table { width: 100%; border-collapse: collapse; }
+  .table th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; padding: 0 10px 8px; }
+  .table td { padding: 10px; border-top: 1px solid var(--line); vertical-align: middle; }
+  .site { display: flex; align-items: center; gap: 10px; font-weight: 500; }
+  .site img { width: 18px; height: 18px; }
+  .status { color: var(--ok); font-size: 12px; }
+  .empty { color: var(--muted); padding: 14px 10px; }
+  .scroll { overflow-x: auto; }
+
+  .defaults { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+
+  .editor { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 820px) { .editor { grid-template-columns: 1fr; } }
+  .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+  .toolbar select { padding: 7px 10px; }
+  .toolbar .grow { flex: 1; }
+  textarea {
+    width: 100%; height: 380px; resize: vertical; padding: 12px; border-radius: 10px; border: 1px solid var(--line);
+    background: #0f0f11; color: #d6d6dd; font: 12.5px/1.5 ui-monospace, "Cascadia Code", Consolas, monospace; tab-size: 2;
+  }
+  .preview { height: 380px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #121214; position: relative; }
+  .preview iframe { width: 100%; height: 100%; border: 0; display: block; background: #fff; }
+  .preview .label { position: absolute; top: 8px; right: 10px; font-size: 11px; color: #000; background: rgba(255, 255, 255, .75); padding: 2px 8px; border-radius: 999px; pointer-events: none; }
+  .saved { color: var(--ok); font-size: 13px; }
+  .note { color: var(--muted); font-size: 12.5px; margin: 10px 0 0; line-height: 1.5; }
+  code { background: rgba(255, 255, 255, .07); padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1><span>Immerse</span> settings</h1>
+  </header>
+  <p class="sub">Site Blocker. Tab Switcher colors and animations are in the toolbar popup.</p>
+
+  <section class="card" aria-labelledby="h-sites">
+    <div class="head">
+      <h2 id="h-sites">Blocked sites</h2>
+      <label class="opt">Site blocker on <input type="checkbox" id="enabled"></label>
+    </div>
+    <p class="hint">A site includes its subdomains. Add a path (like <code>reddit.com/r/all</code>) to block only that part. Unlock options appear as buttons on the block page.</p>
+    <form class="add" id="addForm">
+      <input type="text" id="addInput" placeholder="youtube.com or reddit.com/r/all" aria-label="Site to block" autocomplete="off">
+      <button class="accent" type="submit">Block site</button>
+    </form>
+    <p class="err" id="addErr" hidden>That doesn't look like a site address.</p>
+    <div class="scroll">
+      <table class="table">
+        <thead><tr><th>Site</th><th>Allow for minutes</th><th>Allow this time</th><th>Allow today</th><th>Own block page</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-defaults">
+    <h2 id="h-defaults">Defaults for new sites</h2>
+    <p class="hint">Unlock options a newly blocked site starts with.</p>
+    <div class="defaults">
+      <label class="opt"><input type="checkbox" id="dMinutes"> Allow for <input type="number" id="dMinutesN" min="1" max="240"> min</label>
+      <label class="opt"><input type="checkbox" id="dOnce"> Allow this time</label>
+      <label class="opt"><input type="checkbox" id="dToday"> Allow today</label>
+    </div>
+  </section>
+
+  <section class="card" id="pages" aria-labelledby="h-pages">
+    <h2 id="h-pages">Block pages</h2>
+    <p class="hint">Paste a complete <code>index.html</code> (HTML, CSS and JS in one file). Leave it empty to use the built-in page. Sites with "Own block page" switched on can have their own; the rest use the shared page.</p>
+    <div class="toolbar">
+      <label for="target">Editing</label>
+      <select id="target"></select>
+      <span class="grow"></span>
+      <span class="saved" id="saved" role="status"></span>
+      <button id="copyAi">Copy AI instructions</button>
+      <button id="useDefault" class="danger">Use built-in page</button>
+      <button id="savePage" class="accent">Save</button>
+    </div>
+    <div class="editor">
+      <textarea id="html" spellcheck="false" aria-label="Block page HTML" placeholder="<!doctype html>&#10;<html>…your page…</html>"></textarea>
+      <div class="preview"><iframe id="preview" title="Block page preview"></iframe><span class="label">Preview</span></div>
+    </div>
+    <p class="note">The page runs in a sealed-off sandbox: its scripts work, but it can't access the extension, your tabs or your settings. It can read <code>window.IMMERSE.site</code> and <code>window.IMMERSE.url</code>. Immerse's bar with the unlock buttons sits over the bottom 64px.</p>
+  </section>
+</div>
+<script src="settings.js"></script>
+<script src="blocker/common.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

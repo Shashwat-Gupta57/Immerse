@@ -1,0 +1,15 @@
+name: Checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax
+        run: for f in *.js blocker/*.js agent/*.js tests/*.mjs tests/*.cjs; do node --check "$f" || exit 1; done
+      - name: Manifest is valid JSON
+        run: jq empty manifest.json
+      - name: Tests that need no browser
+        run: for f in tests/*.cjs; do node "$f" || exit 1; done

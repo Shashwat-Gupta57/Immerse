@@ -1,0 +1,8 @@
+dist/
+OLD_CHAT.md
+*.tmp.*
+*.bak
+.claude/
+node_modules/
+*.pem
+*.crx

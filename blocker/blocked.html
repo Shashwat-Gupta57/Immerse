@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blocked</title>
+<style>
+  :root { color-scheme: dark; --bg: #121214; --fg: #ececf1; --muted: #9a9aa3; --line: rgba(255, 255, 255, .1); --c1: #8ab4f8; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 15px "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; }
+
+  #default { height: calc(100% - 64px); display: grid; place-items: center; text-align: center; padding: 24px; }
+  #default .glow {
+    width: 88px; height: 88px; margin: 0 auto 28px; border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--c1) 60%, transparent), transparent 70%);
+    display: grid; place-items: center;
+  }
+  #default .glow span { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--c1); position: relative; }
+  #default .glow span::after { content: ""; position: absolute; left: 50%; top: 50%; width: 120%; height: 3px; background: var(--c1); transform: translate(-50%, -50%) rotate(-45deg); }
+  h1 { font-size: clamp(28px, 5vw, 44px); margin: 0 0 10px; font-weight: 650; letter-spacing: -.02em; }
+  #default p { margin: 0; color: var(--muted); font-size: 16px; }
+  #default p b { color: var(--fg); font-weight: 600; }
+
+  #custom { position: fixed; inset: 0 0 64px 0; width: 100%; height: calc(100% - 64px); border: 0; background: #fff; }
+
+  #bar {
+    position: fixed; left: 0; right: 0; bottom: 0; height: 64px; padding: 0 20px;
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(18, 18, 20, .96); border-top: 1px solid var(--line);
+  }
+  #bar .who { flex: 1; min-width: 0; color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #bar .who b { color: var(--fg); font-weight: 600; }
+  #bar .brand { font-weight: 650; color: var(--c1); margin-right: 8px; }
+  button {
+    font: inherit; font-size: 13px; color: var(--fg); background: rgba(255, 255, 255, .06);
+    border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; cursor: pointer; white-space: nowrap;
+  }
+  button:hover { background: rgba(255, 255, 255, .11); }
+  button.accent { background: color-mix(in srgb, var(--c1) 22%, transparent); border-color: color-mix(in srgb, var(--c1) 45%, transparent); }
+  button:focus-visible { outline: 2px solid var(--c1); outline-offset: 2px; }
+  @media (max-width: 560px) { #bar .who { display: none; } #bar { justify-content: center; } }
+</style>
+</head>
+<body>
+  <main id="default" hidden>
+    <div>
+      <div class="glow" aria-hidden="true"><span></span></div>
+      <h1>Not now.</h1>
+      <p><b id="site"></b> is blocked by Immerse.</p>
+    </div>
+  </main>
+  <iframe id="custom" title="Block page" hidden></iframe>
+
+  <div id="bar" role="region" aria-label="Immerse site blocker">
+    <div class="who"><span class="brand">Immerse</span><b id="barSite"></b> is blocked</div>
+    <span id="unlocks"></span>
+    <button id="closeTab">Close tab</button>
+  </div>
+
+  <script src="../settings.js"></script>
+  <script src="common.js"></script>
+  <script src="blocked.js"></script>
+</body>
+</html>

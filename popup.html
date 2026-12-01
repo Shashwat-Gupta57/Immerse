@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tab Switcher Immerse</title>
+<style>
+  :root { color-scheme: dark; --bg: #18191b; --surface: #202124; --line: #2e3034; --fg: #e8eaed; --muted: #9aa0a6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 340px; padding: 14px; background: var(--bg); color: var(--fg); font: 13px system-ui, sans-serif; }
+  header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+  h1 { font-size: 15px; margin: 0; font-weight: 600; }
+  kbd { font: 11px ui-monospace, monospace; padding: 2px 6px; border: 1px solid var(--line); border-radius: 5px; color: var(--muted); }
+  h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 16px 0 8px; font-weight: 600; }
+
+  /* live preview: same look as the real switcher */
+  #preview {
+    position: relative; display: flex; gap: 8px; padding: 10px; border-radius: 12px;
+    /* checkerboard under the panel color so transparency is visible */
+    background: linear-gradient(var(--panel), var(--panel)), repeating-conic-gradient(#2a2b2e 0 25%, #3a3b3f 0 50%) 0 0 / 14px 14px;
+    box-shadow: 0 0 40px 4px color-mix(in srgb, var(--aurora) 55%, transparent), 0 8px 24px rgba(0, 0, 0, .5);
+    margin: 4px 6px;
+  }
+  .mini { position: relative; flex: 1; height: 58px; padding: 5px; border-radius: 8px; }
+  .mini i { display: block; height: 100%; border-radius: 4px; background: #3c4043; }
+  .mini:nth-child(3) i { background: #45494e; } .mini:nth-child(4) i { background: #35383c; }
+  #pring {
+    position: absolute; left: 0; top: 0; border-radius: 8px; pointer-events: none;
+    border: 2px solid var(--c1); background: color-mix(in srgb, var(--c1) 18%, transparent);
+    box-shadow: 0 0 14px color-mix(in srgb, var(--aurora) 70%, transparent);
+    transition: transform var(--dur) var(--ease); will-change: transform;
+  }
+
+  .seg { display: flex; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 2px; margin-bottom: 10px; }
+  .seg button { flex: 1; }
+  button { font: inherit; color: var(--fg); background: none; border: 0; border-radius: 6px; padding: 6px 8px; cursor: pointer; }
+  button:hover:not(:disabled) { background: rgba(255, 255, 255, .06); }
+  button:disabled { color: #5f6368; cursor: default; }
+  button[aria-pressed="true"] { background: color-mix(in srgb, var(--c1) 22%, transparent); color: #fff; }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--c1); outline-offset: 2px; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
+
+  #palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .sw { width: 100%; aspect-ratio: 1; padding: 0; border-radius: 50%; border: 2px solid transparent; }
+  .sw[aria-pressed="true"] { border-color: #fff; box-shadow: 0 0 0 2px var(--bg) inset; }
+  input.sw { border-radius: 10px; border: 1px dashed #5f6368; background: none; cursor: pointer; }
+  .row { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+  .row .grow { flex: 1; }
+  .lbl { width: 84px; }
+  .wide { width: 100%; padding: 8px; }
+  .note { margin: 6px 0 0; color: var(--muted); font-size: 11.5px; line-height: 1.4; }
+  .val { width: 34px; text-align: right; font: 12px ui-monospace, monospace; color: var(--muted); }
+  input[type="range"] { accent-color: var(--c1); }
+  #panel { width: 32px; height: 26px; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: none; cursor: pointer; }
+  #panelHex { font: 12px ui-monospace, monospace; color: var(--muted); }
+  #custom { width: 32px; height: 26px; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: none; cursor: pointer; }
+  #hex { font: 12px ui-monospace, monospace; color: var(--muted); }
+  .ghost { border: 1px solid var(--line); font-size: 12px; }
+
+  .switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+  .switch small { display: block; color: var(--muted); margin-top: 2px; }
+  .switch input { width: 34px; height: 18px; accent-color: var(--c1); cursor: pointer; }
+
+  #anims { display: flex; flex-wrap: wrap; gap: 6px; }
+  #anims button { border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; }
+  footer { margin-top: 16px; display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; }
+  footer a { color: var(--c1); text-decoration: none; cursor: pointer; }
+  footer a:hover { text-decoration: underline; }
+
+  /* feature tabs */
+  .tabs { display: flex; gap: 4px; padding: 3px; margin: -2px 0 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+  .tabs button { flex: 1; padding: 7px 8px; font-weight: 600; }
+  .tabs button[aria-selected="true"] { background: color-mix(in srgb, var(--c1) 22%, transparent); color: #fff; }
+  [role="tabpanel"][hidden] { display: none; }
+
+  /* site blocker tab */
+  .add { display: flex; gap: 6px; }
+  .add input { flex: 1; min-width: 0; font: inherit; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; }
+  .add input:focus-visible { outline: 2px solid var(--c1); outline-offset: 1px; }
+  .accent { background: color-mix(in srgb, var(--c1) 22%, transparent); border: 1px solid color-mix(in srgb, var(--c1) 45%, transparent); }
+  #rules { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; max-height: 260px; overflow-y: auto; }
+  #rules li { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 10px; border: 1px solid var(--line); border-radius: 8px; }
+  #rules img { width: 16px; height: 16px; flex: none; }
+  #rules .pat { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #rules .status { font-size: 11px; color: #34d399; white-space: nowrap; }
+  #rules button { padding: 2px 8px; color: var(--muted); }
+  .empty { color: var(--muted); font-size: 12px; padding: 10px 2px; }
+  .err { color: #f28b82; font-size: 12px; margin: 6px 0 0; }
+  @media (prefers-reduced-motion: reduce) { #pring { transition: none; } }
+</style>
+</head>
+<body>
+  <header><h1>Immerse</h1><kbd id="hint">Alt + Q</kbd></header>
+  <div class="tabs" role="tablist" aria-label="Features">
+    <button role="tab" id="tab-switcher" aria-controls="panel-switcher">Tab Switcher</button>
+    <button role="tab" id="tab-blocker" aria-controls="panel-blocker">Site Blocker</button>
+  </div>
+
+  <section id="panel-blocker" role="tabpanel" aria-labelledby="tab-blocker" hidden>
+    <label class="switch">
+      <span>Site blocker<small>Blocked sites open the block page instead</small></span>
+      <input type="checkbox" id="blockerOn">
+    </label>
+    <h2>Block a site</h2>
+    <button id="blockCurrent" class="accent wide" hidden></button>
+    <form class="add" id="addForm" style="margin-top: 8px">
+      <input id="addInput" placeholder="youtube.com or reddit.com/r/all" aria-label="Site to block" autocomplete="off">
+      <button class="ghost" type="submit">Add</button>
+    </form>
+    <p class="err" id="addErr" hidden>That doesn't look like a site address.</p>
+    <h2>Blocked sites</h2>
+    <ul id="rules" aria-label="Blocked sites"></ul>
+    <footer><span>Unlock options and block pages</span><a id="openSettings">Open full settings</a></footer>
+  </section>
+
+  <section id="panel-switcher" role="tabpanel" aria-labelledby="tab-switcher">
+  <div id="preview" aria-hidden="true">
+    <div id="pring"></div>
+    <div class="mini"><i></i></div><div class="mini"><i></i></div><div class="mini"><i></i></div>
+  </div>
+
+  <h2>Frame color</h2>
+  <div class="seg" role="group" aria-label="Which color to edit">
+    <button id="t-primary"><span class="dot" id="d-primary"></span>Primary</button>
+    <button id="t-secondary"><span class="dot" id="d-secondary"></span>Secondary</button>
+  </div>
+  <div id="palette" role="group" aria-label="Preset palette"></div>
+  <div class="row">
+    <label for="custom">Custom</label>
+    <input type="color" id="custom">
+    <span id="hex" class="grow"></span>
+    <button id="edit" class="ghost" aria-pressed="false">Edit palette</button>
+    <button id="reset" class="ghost" hidden>Reset</button>
+  </div>
+
+  <h2>Panel</h2>
+  <div class="row">
+    <label for="panel" class="lbl">Color</label>
+    <input type="color" id="panel">
+    <span id="panelHex" class="grow"></span>
+    <button id="panelReset" class="ghost">Default</button>
+  </div>
+  <div class="row">
+    <label for="alpha" class="lbl">Transparency</label>
+    <input type="range" id="alpha" min="0" max="80" step="1" class="grow">
+    <span id="alphaVal" class="val"></span>
+  </div>
+
+  <h2>Dual tone</h2>
+  <label class="switch">
+    <span>Aurora glow<small>Frame uses primary, glow uses secondary</small></span>
+    <input type="checkbox" id="dual">
+  </label>
+
+  <h2>Animation</h2>
+  <div id="anims" role="group" aria-label="Frame animation"></div>
+
+  <h2>Windows</h2>
+  <label class="switch">
+    <span>Ctrl+N opens a tab<small>New windows (Ctrl+N or menu) become a tab in the window you're using</small></span>
+    <input type="checkbox" id="ctrlNTab">
+  </label>
+
+  <h2>Previews</h2>
+  <button id="captureAll" class="ghost wide">Capture missing previews</button>
+  <p class="note" id="captureNote">Chrome can only screenshot the tab on screen, so this flips through your tabs once (skips sleeping tabs).</p>
+
+  <footer><span>Hold Alt, tap Q, release</span><a id="shortcuts">Change shortcut</a></footer>
+  </section>
+
+  <script src="settings.js"></script>
+  <script src="blocker/common.js"></script>
+  <script src="popup.js"></script>
+  <script src="blocker/popup.js"></script>
+</body>
+</html>

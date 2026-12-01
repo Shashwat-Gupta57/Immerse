@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tab Switcher</title>
+<style>
+  :root { color-scheme: light; }
+  html, body { margin: 0; height: 100%; background: transparent; font: 13px "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; }
+  body { display: grid; place-items: center; outline: none; overflow: hidden; }
+
+  /* Windows-style frosted panel. Only opacity/transform ever animate, so motion stays on the GPU compositor. */
+  #panel {
+    position: relative; display: grid; gap: 16px; padding: 20px; border-radius: 18px;
+    background: var(--panel, rgba(36, 36, 38, .82)); backdrop-filter: blur(28px) saturate(1.3);
+    border: 1px solid rgba(255, 255, 255, .1);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, .05), transparent 40%); /* soft top sheen */
+    /* dual tone: the "aurora" glow is the secondary color (transparent when off) */
+    box-shadow: 0 0 80px 8px color-mix(in srgb, var(--aurora, transparent) 55%, transparent), 0 24px 70px rgba(0, 0, 0, .55);
+  }
+  /* window mode (pages where the overlay isn't allowed): fill the window */
+  .boxed body { background: var(--panel-solid, #1f1f21); }
+  .boxed #panel { box-shadow: none; border: 0; background: none; backdrop-filter: none; }
+
+  #ring {
+    position: absolute; left: 0; top: 0; border-radius: 14px; pointer-events: none; box-sizing: border-box;
+    border: 3px solid var(--c1, #8ab4f8);
+    box-shadow: 0 0 22px color-mix(in srgb, var(--aurora, transparent) 75%, transparent);
+    will-change: transform;
+  }
+  .card {
+    position: relative; width: var(--tw); border-radius: 10px;
+    color: var(--text, #f1f1f1); cursor: pointer; contain: layout paint;
+  }
+  .title {
+    display: flex; gap: 8px; align-items: center; height: 20px; margin-bottom: 8px; padding: 0 2px;
+    font-size: clamp(10px, calc(var(--tw) * .045), 13px); font-weight: 500; letter-spacing: .01em;
+  }
+  .title img { width: 16px; height: 16px; flex: none; border-radius: 3px; }
+  .title span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; opacity: .92; }
+  .thumb {
+    position: relative; width: 100%; aspect-ratio: var(--ratio, 16 / 9); border-radius: 10px; overflow: hidden;
+    background: rgba(128, 128, 128, .14) center / contain no-repeat; display: grid; place-items: center;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07), 0 6px 18px rgba(0, 0, 0, .25);
+    transition: filter 150ms;
+  }
+  .thumb > img { width: clamp(24px, calc(var(--tw) * .18), 56px); height: auto; aspect-ratio: 1; opacity: .85; }
+  .card:hover .thumb { filter: brightness(1.08); }
+
+  /* Close / free-memory buttons: frosted circles in the corner, shown on hover and on the highlighted card */
+  .acts {
+    position: absolute; top: 8px; right: 8px; display: flex; gap: 6px;
+    opacity: 0; transform: translateY(-3px); transition: opacity 120ms, transform 120ms; pointer-events: none;
+  }
+  .card:hover .acts, .card[aria-selected="true"] .acts { opacity: 1; transform: none; pointer-events: auto; }
+  .act {
+    display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border-radius: 50%; cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, .16); background: rgba(20, 20, 22, .62); color: #f4f4f5;
+    backdrop-filter: blur(10px); box-shadow: 0 2px 10px rgba(0, 0, 0, .35);
+    transition: background 120ms, transform 120ms, border-color 120ms;
+  }
+  .act svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .act:hover { transform: scale(1.1); }
+  .act:active { transform: scale(.95); }
+  .act.close:hover { background: #e5484d; border-color: transparent; }
+  .act.sleep:hover { background: color-mix(in srgb, var(--c1, #8ab4f8) 85%, black); border-color: transparent; }
+  .act:focus-visible { outline: 2px solid var(--c1, #8ab4f8); outline-offset: 2px; }
+
+  /* Sleeping (discarded) tabs: dimmed preview and a small pill */
+  .badge {
+    position: absolute; left: 8px; bottom: 8px; display: none; align-items: center; gap: 5px;
+    padding: 3px 9px 3px 7px; border-radius: 999px; font-size: 11px; font-weight: 500; color: #f4f4f5;
+    background: rgba(20, 20, 22, .7); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, .12);
+  }
+  .badge svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+  .asleep .badge { display: inline-flex; }
+  .asleep .thumb::after { /* a veil over the preview only, so the buttons and badge stay crisp */
+    content: ''; position: absolute; inset: 0; background: rgba(12, 12, 14, .42); backdrop-filter: grayscale(.7);
+    transition: opacity 150ms;
+  }
+  .asleep:hover .thumb::after { opacity: .6; }
+  .acts, .badge { z-index: 1; }
+  .asleep .act.sleep { display: none; }
+
+  /* Fade in once the switcher is built AND actually on screen (the overlay starts invisible until the page's
+     preview is captured, so an animation started at load would finish unseen). Opacity only, so it also
+     plays with Windows animations off; the slight zoom is added only when motion is allowed. */
+  html { opacity: 0; }
+  html.show { opacity: 1; transition: opacity 80ms ease-out; }
+  @media (prefers-reduced-motion: no-preference) {
+    html.show #panel { animation: pop 130ms cubic-bezier(.2, .9, .3, 1); }
+    #ring.live { transition: transform var(--dur, 150ms) var(--ease, ease-out); }
+  }
+  @keyframes pop { from { transform: scale(.97); } }
+</style>
+</head>
+<body tabindex="-1">
+  <div id="panel" role="listbox" aria-label="Open tabs"></div>
+  <script src="settings.js"></script>
+  <script src="switcher.js"></script>
+</body>
+</html>

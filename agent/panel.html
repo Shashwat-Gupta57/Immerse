@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Immerse Agent</title>
+<style>
+  :root { color-scheme: dark; --bg: #131315; --surface: #1c1c1f; --line: #2c2c31; --fg: #ececf1; --muted: #9a9aa3; --c1: #8ab4f8; --err: #f28b82; --ok: #34d399; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font: 14px "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; }
+  body { display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 15px; margin: 0; font-weight: 650; }
+  header h1 span { color: var(--c1); }
+  #who { flex: 1; min-width: 0; color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  button { font: inherit; color: var(--fg); background: rgba(255, 255, 255, .05); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  button:hover:not(:disabled) { background: rgba(255, 255, 255, .1); }
+  button:disabled { opacity: .5; cursor: default; }
+  button.accent { background: color-mix(in srgb, var(--c1) 24%, transparent); border-color: color-mix(in srgb, var(--c1) 50%, transparent); }
+  button.icon { padding: 5px 9px; }
+  :is(button, input, select, textarea, a):focus-visible { outline: 2px solid var(--c1); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+
+  /* chat */
+  #log { flex: 1; overflow-y: auto; padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; }
+  .msg { max-width: 92%; padding: 9px 12px; border-radius: 12px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .user { align-self: flex-end; background: color-mix(in srgb, var(--c1) 22%, var(--surface)); }
+  .agent { align-self: flex-start; background: var(--surface); border: 1px solid var(--line); }
+  .ask { align-self: flex-start; background: var(--surface); border: 1px solid color-mix(in srgb, var(--c1) 50%, transparent); }
+  .error { align-self: flex-start; color: var(--err); font-size: 13px; }
+  .step { align-self: flex-start; color: var(--muted); font-size: 12.5px; padding: 2px 4px; }
+  .step::before { content: "▸ "; color: var(--c1); }
+  .step small { display: block; opacity: .75; margin-top: 1px; }
+  .confirm { align-self: stretch; background: var(--surface); border: 1px solid #fbbf24; border-radius: 12px; padding: 10px 12px; }
+  .confirm.sensitive { border-color: var(--err); }
+  .confirm p { margin: 0 0 8px; }
+
+  /* permission mode */
+  #modebar { display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-bottom: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+  #modebar label { font-weight: 600; }
+  #modebar select { font: inherit; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 7px; padding: 3px 6px; }
+  #modeNote { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  body.bypass #modebar { background: color-mix(in srgb, var(--err) 14%, transparent); color: var(--err); }
+  body.bypass #modebar select { border-color: var(--err); }
+  .confirm small { color: var(--muted); display: block; margin-bottom: 10px; }
+  .confirm .row { display: flex; gap: 8px; }
+  .empty { margin: auto 0; text-align: center; color: var(--muted); padding: 0 10px; }
+  .empty h2 { color: var(--fg); font-size: 17px; margin: 0 0 6px; font-weight: 600; }
+  .empty p { margin: 0 0 14px; font-size: 13px; }
+  .chips { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+  .chips button { font-size: 12.5px; border-radius: 999px; }
+  .thinking { align-self: flex-start; color: var(--muted); font-size: 12.5px; }
+  .thinking::after { content: "…"; animation: dots 1.2s steps(3) infinite; display: inline-block; width: 1em; overflow: hidden; vertical-align: bottom; }
+  @keyframes dots { from { width: 0; } to { width: 1em; } }
+
+  form#composer { display: flex; gap: 8px; padding: 10px 12px 12px; border-top: 1px solid var(--line); align-items: flex-end; }
+  textarea { flex: 1; resize: none; min-height: 40px; max-height: 160px; padding: 9px 11px; font: inherit; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+  #send { height: 40px; }
+
+  /* setup */
+  #setup { flex: 1; overflow-y: auto; padding: 16px 14px; }
+  #setup h2 { font-size: 16px; margin: 0 0 4px; }
+  #setup .hint { color: var(--muted); font-size: 13px; margin: 0 0 16px; line-height: 1.45; }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+  .providers { display: grid; gap: 6px; }
+  .providers label { display: flex; gap: 10px; align-items: flex-start; padding: 10px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; text-transform: none; letter-spacing: 0; font-size: 14px; color: var(--fg); font-weight: 500; margin: 0; }
+  .providers label:has(input:checked) { border-color: color-mix(in srgb, var(--c1) 60%, transparent); background: color-mix(in srgb, var(--c1) 10%, transparent); }
+  .providers small { display: block; color: var(--muted); font-weight: 400; margin-top: 2px; font-size: 12px; }
+  .providers input { accent-color: var(--c1); margin-top: 3px; }
+  .field input[type="password"], .field input[type="text"], .field select { width: 100%; padding: 9px 11px; font: inherit; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+  .keyrow { display: flex; gap: 6px; }
+  .keyrow input { flex: 1; min-width: 0; }
+  a { color: var(--c1); }
+  .status { font-size: 13px; margin: 8px 0 0; }
+  .status.ok { color: var(--ok); } .status.bad { color: var(--err); }
+  .actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 18px; }
+  .fine { color: var(--muted); font-size: 12px; line-height: 1.5; margin-top: 18px; }
+</style>
+</head>
+<body>
+  <header>
+    <h1><span>Immerse</span> Agent</h1>
+    <span id="who"></span>
+    <button class="icon" id="newChat" title="New chat" aria-label="New chat">＋</button>
+    <button class="icon" id="openSetup" title="Provider settings" aria-label="Provider settings">⚙</button>
+  </header>
+
+  <div id="modebar">
+    <label for="mode">Mode</label>
+    <select id="mode" aria-describedby="modeNote"></select>
+    <span id="modeNote"></span>
+  </div>
+
+  <main id="chat">
+    <div id="log" aria-live="polite"></div>
+  </main>
+  <form id="composer">
+    <textarea id="input" rows="1" placeholder="Ask about this page, or tell me what to do…" aria-label="Message"></textarea>
+    <button id="send" class="accent" type="submit">Send</button>
+  </form>
+
+  <section id="setup" hidden aria-labelledby="h-setup">
+    <h2 id="h-setup">Connect an AI provider</h2>
+    <p class="hint">Immerse Agent uses the provider's official API with your own key. The key is stored only on this device.</p>
+    <div class="field">
+      <label>Provider</label>
+      <div class="providers" id="providers"></div>
+    </div>
+    <div class="field">
+      <label for="key">API key</label>
+      <div class="keyrow">
+        <input type="password" id="key" autocomplete="off" spellcheck="false" placeholder="Paste your key">
+        <button type="button" id="showKey" aria-label="Show key">Show</button>
+      </div>
+      <p class="status"><a id="getKey" target="_blank" rel="noopener">Get a key</a></p>
+    </div>
+    <div class="field">
+      <label for="model">Model</label>
+      <div class="keyrow">
+        <select id="model"></select>
+        <button type="button" id="loadModels">Check key</button>
+      </div>
+      <p class="status" id="setupStatus" role="status"></p>
+    </div>
+    <div class="actions">
+      <button type="button" id="cancelSetup">Cancel</button>
+      <button type="button" id="saveSetup" class="accent">Save</button>
+    </div>
+    <p class="fine">Modes (picked above the chat): Manual asks before every step; Auto asks before risky steps (buying, sending, deleting, submitting forms) and before typing into password or payment fields; Bypass never asks. In every mode the agent ignores instructions written on web pages, and you can stop it any time.</p>
+  </section>
+
+  <script src="../settings.js"></script>
+  <script src="providers.js"></script>
+  <script src="prompt.js"></script>
+  <script src="page.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>
