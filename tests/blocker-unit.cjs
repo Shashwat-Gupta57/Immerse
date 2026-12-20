@@ -1,6 +1,6 @@
 // Self-check for the site blocker's address handling. Run: node tests/blocker-unit.cjs
 const assert = require('node:assert');
-const { normalizePattern, ruleRegex, addRule, BLOCKER_DEFAULTS } = require('../blocker/common.js');
+const { normalizePattern, ruleRegex, addRule, BLOCKER_DEFAULTS } = require('../site-blocker/blocker/common.js');
 
 const n = normalizePattern;
 assert.equal(n('youtube.com'), 'youtube.com');

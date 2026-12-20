@@ -1,5 +1,15 @@
 # Changelog
 
+## Tab switcher 1.0.0 and Site blocker 1.0.0
+
+Immerse split into two extensions for the Chrome Web Store. Same features as 1.3.1, with these changes in Tab switcher:
+
+- A welcome page asks before any screenshot is taken. Previews can be switched off in the control center.
+- Previews are kept in memory only, so they start empty each time Chrome starts.
+- New icons.
+
+The entries below are for the combined extension.
+
 ## 1.3.1
 
 First public release.

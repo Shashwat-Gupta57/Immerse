@@ -6,14 +6,14 @@ for (const u of ['https://www.wikipedia.org', 'https://developer.chrome.com', 'h
   await ev(`chrome.tabs.create({url:${JSON.stringify(u)}, active:true}).then(()=>1)`);
   await sleep(3500);
 }
-const thumbs = await ev(`chrome.storage.local.getKeys().then(k=>k.filter(x=>x.startsWith('t:')).length)`);
+const thumbs = await ev(`chrome.storage.session.getKeys().then(k=>k.filter(x=>x.startsWith('t:')).length)`);
 check('previews captured for visited tabs', thumbs >= 3, `(${thumbs} stored)`);
 // a pile of never-viewed background tabs, to check that everything fits without scrolling
 for (let i = 0; i < 12; i++) await ev(`chrome.tabs.create({url:'https://example.com/?n=${i}', active:false}).then(()=>1)`);
 await sleep(2000);
 const tc = Date.now();
 await ev(`captureAll().then(()=>1)`);
-const after = await ev(`chrome.storage.local.getKeys().then(k=>k.filter(x=>x.startsWith('t:')).length)`);
+const after = await ev(`chrome.storage.session.getKeys().then(k=>k.filter(x=>x.startsWith('t:')).length)`);
 check('"Capture missing previews" fills never-viewed tabs', after >= 15, `(${after} stored, ${((Date.now() - tc) / 1000).toFixed(1)}s for 12 tabs)`);
 
 await ev(`chrome.storage.sync.set({primary:'#f472b6', secondary:'#22d3ee', dual:true, anim:'spring'}).then(()=>1)`);

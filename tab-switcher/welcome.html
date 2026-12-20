@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome to Immerse - Tab switcher</title>
+<style>
+  :root { color-scheme: dark; --bg: #131315; --surface: #1c1c1f; --line: #2c2c31; --fg: #ececf1; --muted: #a3a3ad; --c1: #a78bfa; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 32px 20px; background: var(--bg); color: var(--fg); font: 15px/1.55 "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 560px; }
+  img { width: 72px; height: 72px; display: block; margin-bottom: 16px; }
+  h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: -.02em; }
+  h2 { font-size: 17px; margin: 0 0 8px; }
+  .lead { color: var(--muted); margin: 0 0 24px; }
+  kbd { font: 13px ui-monospace, Consolas, monospace; padding: 2px 8px; border: 1px solid #45454d; border-radius: 6px; background: #232327; color: var(--fg); }
+  section { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  ul { margin: 0 0 18px; padding-left: 20px; color: #cfcfd6; }
+  li { margin: 6px 0; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  button { font: inherit; font-weight: 600; padding: 10px 18px; border-radius: 10px; border: 1px solid #45454d; background: #26262b; color: var(--fg); cursor: pointer; }
+  button:hover { background: #303036; }
+  button.primary { background: var(--c1); border-color: var(--c1); color: #17131f; }
+  button.primary:hover { background: #b9a3fb; }
+  :focus-visible { outline: 2px solid var(--c1); outline-offset: 3px; }
+  #done { margin: 16px 0 0; color: #34d399; }
+  a { color: var(--c1); }
+  footer { margin-top: 18px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <img src="icons/128.png" alt="">
+  <h1>Switch tabs by seeing them</h1>
+  <p class="lead">Hold <kbd>Alt</kbd>, tap <kbd>Q</kbd> to move through your tabs, and let go of <kbd>Alt</kbd> to switch.</p>
+
+  <section aria-labelledby="ask">
+    <h2 id="ask">Allow page previews?</h2>
+    <p>To show previews, Tab switcher needs to take screenshots of the pages you view.</p>
+    <ul>
+      <li>It takes a small screenshot when you open a page, switch to it, or use the switcher, and keeps it with the page's address.</li>
+      <li>Screenshots can show anything on the page, including private messages.</li>
+      <li>They stay in this device's memory. They are never saved to disk or sent anywhere, and they're gone when you close Chrome.</li>
+    </ul>
+    <div class="row">
+      <button id="yes" class="primary">Allow previews</button>
+      <button id="no">Use icons only</button>
+    </div>
+    <p id="done" role="status" hidden></p>
+  </section>
+
+  <footer>Either way, the switcher reads your open tabs' titles, addresses and icons to list them. You can change your choice any time from the Tab switcher icon in the toolbar. <a href="https://github.com/Shashwat-Gupta57/Immerse/blob/main/tab-switcher/PRIVACY.md" target="_blank" rel="noopener">Privacy policy</a></footer>
+</main>
+<script src="welcome.js"></script>
+</body>
+</html>

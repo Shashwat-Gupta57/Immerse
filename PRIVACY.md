@@ -1,5 +1,7 @@
 # Immerse privacy policy
 
+This is for the combined extension. The separate extensions have their own: [Tab switcher](tab-switcher/PRIVACY.md), [Site blocker](site-blocker/PRIVACY.md).
+
 _Last updated: 2026-12-01_
 
 Immerse has no account, analytics, advertising or servers. Its author receives no data from it.

@@ -2,6 +2,8 @@
 
 Manifest V3, plain JavaScript, no build step.
 
+This describes the combined extension in the top folder. `tab-switcher/` and `site-blocker/` are the same code separated, with one difference: Tab switcher keeps previews in `storage.session` (memory) instead of `storage.local`, and captures nothing until the user agrees on `welcome.html`.
+
 | File | Role |
 |---|---|
 | `background.js` | Service worker: shortcuts, previews, opening the switcher, sleeping tabs, Ctrl+N |

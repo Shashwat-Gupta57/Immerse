@@ -14,6 +14,8 @@
 
 > **Immerse is in testing.** It isn't on the Chrome Web Store yet, so you install it by hand, and updates don't arrive automatically.
 
+> **Immerse is becoming two extensions:** [Tab switcher](https://github.com/Shashwat-Gupta57/Immerse/tree/main/tab-switcher) and [Site blocker](https://github.com/Shashwat-Gupta57/Immerse/tree/main/site-blocker). The combined version described below is the last of its kind; new work happens in the two folders.
+
 ## What it does
 
 **Tab switcher**

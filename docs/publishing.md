@@ -1,23 +1,27 @@
 # Publishing
 
-## GitHub release
+Immerse is two extensions on the Chrome Web Store, because the store wants one clear purpose per extension:
 
-1. Bump the version, update the changelog, run the tests.
-2. Run `pwsh tools/package.ps1`, extract `dist/immerse-<version>.zip` and load it in a clean Chrome profile.
-3. Commit and push, then:
+| Extension | Folder | Status |
+|---|---|---|
+| Immerse - Tab switcher | `tab-switcher/` | Ready to submit. [Listing text and answers](../tab-switcher/store/LISTING.md) |
+| Immerse - Site blocker | `site-blocker/` | Built and tested. Needs listing text and screenshots |
 
-```powershell
-gh release create v<version> dist/immerse-<version>.zip README.md --title "Immerse <version>" --notes "..."
-```
+A new publisher account can have two published extensions. Google can raise the limit on request.
 
-## Chrome Web Store (planned)
+## Each release
 
-1. Register at the [developer dashboard](https://chrome.google.com/webstore/devconsole) (one-time fee) and verify the contact email.
-2. Upload `dist/immerse-store-<version>.zip`.
-3. Add the description, screenshots and a link to [PRIVACY.md](../PRIVACY.md).
-4. Justify each permission using the table there. Check the dashboard's data-use questions against that policy: screenshots and page addresses are handled on the device, and blocked sites sync through Chrome.
-5. Submit. Access to all sites can make the review take longer.
+1. Bump `version` in that extension's `manifest.json` and run its tests.
+2. Build the zips: `pwsh tools/package.ps1`
+3. In the [dashboard](https://chrome.google.com/webstore/devconsole), open the item → **Package** → **Upload new package** → submit for review. Users get it automatically after approval.
 
-Before submitting: replace the placeholder icons, and settle the single-purpose question. The store expects one clear purpose, and a tab switcher plus a site blocker may need to become separate extensions.
+`node tools/store-assets.mjs` re-renders the icons and store images.
 
-New permissions in a later update can disable the extension until users accept them, so plan them early.
+New permissions in an update can disable the extension until users accept them, so plan them early. If what the extension does with data changes, update its `PRIVACY.md` and the dashboard's privacy answers in the same release.
+
+## Rules that shaped the Tab switcher
+
+- Screenshots and tab addresses count as user data even when they never leave the device, so there's a privacy policy and the welcome page asks before the first screenshot.
+- User data saved to disk must be encrypted, so previews are kept in memory (`storage.session`) only.
+
+Sources: [quality guidelines](https://developer.chrome.com/docs/webstore/program-policies/quality-guidelines), [user data FAQ](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq), [publishing](https://developer.chrome.com/docs/webstore/publish).

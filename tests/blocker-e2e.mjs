@@ -136,9 +136,7 @@ writeFileSync(`${OUT}\\options.png`, Buffer.from(shotO.result.result.data, 'base
 await newTab(await ev(`chrome.runtime.getURL('popup.html')`));
 const pp = await pageTarget('/popup.html');
 await sleep(800);
-await evalIn(pp, `document.getElementById('tab-blocker').click(), 1`);
-await sleep(400);
-check('popup Site Blocker tab lists the blocked site', (await evalIn(pp, `document.querySelectorAll('#rules li .pat').length`)) === 1);
+check('popup lists the blocked site', (await evalIn(pp, `document.querySelectorAll('#rules li .pat').length`)) === 1);
 await pp('Emulation.setDeviceMetricsOverride', { width: 368, height: 520, deviceScaleFactor: 1, mobile: false });
 const shotP = await pp('Page.captureScreenshot', { format: 'png' });
 writeFileSync(`${OUT}\\popup-blocker.png`, Buffer.from(shotP.result.result.data, 'base64'));

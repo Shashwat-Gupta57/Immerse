@@ -4,12 +4,14 @@ import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 // Shared test harness: launches a throwaway Chrome profile (never your real one), loads the extension,
 // and connects to its service worker. Used by e2e.mjs and blocker-e2e.mjs.
-const OUT = process.argv[2] ?? tmpdir() + '\\tsi-e2e', EXT = process.argv[3] ?? fileURLToPath(new URL('..', import.meta.url));
+const OUT = process.argv[2] ?? tmpdir() + '\\tsi-e2e', 
+  self = process.argv[1].split(/[\\/]/).pop(),
+  EXT = process.argv[3] ?? fileURLToPath(new URL(self.startsWith('blocker') ? '../site-blocker' : self.startsWith('agent') ? '..' : '../tab-switcher', import.meta.url));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 rmSync(`${OUT}\\profile`, { recursive: true, force: true });
 const chrome = spawn('C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', [
   `--user-data-dir=${OUT}\\profile`, '--remote-debugging-pipe', '--enable-unsafe-extension-debugging',
-  '--no-first-run', '--window-size=1280,800',
+  '--no-first-run', '--window-size=1280,800', ...(process.env.CHROME_ARGS?.split(' ') ?? []),
   // the test window usually sits behind other windows; without this Chrome stops painting it and captures fail
   '--disable-features=CalculateNativeWinOcclusion', '--disable-backgrounding-occluded-windows', 'https://example.com'], { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] });
 let id = 0, buf = ''; const pending = new Map();
@@ -44,5 +46,10 @@ const targets = async () => (await raw('Target.getTargets')).result.targetInfos;
 const swInfo = (await targets()).find(t => t.type === 'service_worker' && t.url.startsWith(`chrome-extension://${extId}/`));
 const swSend = await session(swInfo.targetId);
 const ev = e => evalIn(swSend, e);
+// The tab switcher opens its welcome page and takes no screenshots until the user agrees; agree for the other tests.
+if (!self.startsWith('consent') && await ev(`typeof previewsOn !== 'undefined'`)) {
+  await ev(`chrome.storage.local.set({ previews: true }).then(() => chrome.tabs.query({})).then(ts => chrome.tabs.remove(ts.filter(t => (t.pendingUrl || t.url).endsWith('/welcome.html')).map(t => t.id))).then(() => 1)`);
+  await sleep(500);
+}
 const check = (name, ok, extra = '') => console.log(`${ok ? 'PASS' : 'FAIL'}  ${name} ${extra}`);
 export { OUT, sleep, chrome, raw, session, evalIn, targets, ev, check, extId, onEvent };

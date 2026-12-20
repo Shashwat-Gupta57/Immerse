@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Immerse - Tab switcher",
+  "short_name": "Tab switcher",
+  "version": "1.0.0",
+  "description": "Switch tabs with a visual, Alt+Tab style overlay: page previews, most recent first. Hold Alt, tap Q, release.",
+  "homepage_url": "https://github.com/Shashwat-Gupta57/Immerse",
+  "minimum_chrome_version": "130",
+  "permissions": ["tabs", "scripting", "storage", "favicon"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{ "matches": ["<all_urls>"], "js": ["prewarm.js"], "run_at": "document_start" }],
+  "action": { "default_popup": "popup.html", "default_title": "Immerse - Tab switcher" },
+  "commands": {
+    "next": { "suggested_key": { "default": "Alt+Q" }, "description": "Open switcher / next tab" },
+    "prev": { "suggested_key": { "default": "Alt+Shift+Q" }, "description": "Open switcher / previous tab" },
+    "ctrl-next": { "suggested_key": { "default": "Ctrl+Period" }, "description": "Next tab (second shortcut)" },
+    "ctrl-prev": { "suggested_key": { "default": "Ctrl+Shift+Period" }, "description": "Previous tab (second shortcut)" }
+  },
+  "web_accessible_resources": [{ "resources": ["switcher.html"], "matches": ["<all_urls>"], "use_dynamic_url": true }],
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" }
+}
