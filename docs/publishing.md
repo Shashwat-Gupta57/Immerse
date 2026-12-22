@@ -4,7 +4,7 @@ Immerse is two extensions on the Chrome Web Store, because the store wants one c
 
 | Extension | Folder | Status |
 |---|---|---|
-| Immerse - Tab switcher | `tab-switcher/` | Ready to submit. [Listing text and answers](../tab-switcher/store/LISTING.md) |
+| Immerse - Tab Switcher with Previews | `tab-switcher/` | Published: https://chromewebstore.google.com/detail/fhnjapmkllffdgbdkbogbcldiljnfadg. [Listing text and answers](../tab-switcher/store/LISTING.md) |
 | Immerse - Site blocker | `site-blocker/` | Built and tested. Needs listing text and screenshots |
 
 A new publisher account can have two published extensions. Google can raise the limit on request.

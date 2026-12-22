@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Immerse - Tab switcher",
+  "name": "Immerse - Tab Switcher with Previews",
   "short_name": "Tab switcher",
-  "version": "1.0.0",
-  "description": "Switch tabs with a visual, Alt+Tab style overlay: page previews, most recent first. Hold Alt, tap Q, release.",
+  "version": "1.0.1",
+  "description": "Alt+Tab for Chrome tabs: hold Alt, tap Q to see previews of your recent tabs, then switch, close or sleep them.",
   "homepage_url": "https://github.com/Shashwat-Gupta57/Immerse",
   "minimum_chrome_version": "130",
   "permissions": ["tabs", "scripting", "storage", "favicon"],

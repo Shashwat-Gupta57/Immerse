@@ -1,4 +1,4 @@
-# Store listing: Immerse - Tab switcher 1.0.0
+# Store listing: Immerse - Tab Switcher with Previews 1.0.1
 
 Copy each block into the matching field of the [developer dashboard](https://chrome.google.com/webstore/devconsole).
 
@@ -9,23 +9,22 @@ Copy each block into the matching field of the [developer dashboard](https://chr
 
 ## Package
 
-Upload `dist/immerse-tab-switcher-1.0.0.zip`. The name and short description come from its manifest.
+Upload `dist/immerse-tab-switcher-1.0.1.zip`. The name and short description come from its manifest.
 
 ## Store listing tab
 
 **Description**
 
 ```
-See your tabs while you switch between them.
-
-Hold Alt, tap Q to move through your open tabs, and let go of Alt to switch. A quick Alt+Q jumps back to the tab you were just on.
+A visual tab switcher for Chrome that works like Alt+Tab on Windows. Hold Alt and tap Q to see your open tabs as page previews, most recently used first, then let go of Alt to switch. A quick Alt+Q jumps back to the tab you were just on, so flipping between two tabs takes one keypress.
 
 WHAT YOU GET
-• Previews of the pages you've viewed, most recently used first
+• Page previews of your tabs, in the order you last used them
 • Every tab of the window on one screen, with no scrolling
 • Close a tab, or put it to sleep to free up memory, right from its card
-• Your own colors, glow, transparency and frame animation
-• Optional: Ctrl+N opens a tab instead of a new window
+• Sleeping tabs are shown in grey, so you can see what's using memory
+• Your own colors, glow, transparency and animation
+• Optional: Ctrl+N opens a new tab instead of a new window (off by default)
 
 PRIVATE BY DESIGN
 Previews are small screenshots of the pages you view. The extension asks before taking any. They stay in your device's memory, are never saved to disk or sent anywhere, and are gone when you close Chrome. You can switch them off and use site icons instead. There are no accounts, ads or tracking.
