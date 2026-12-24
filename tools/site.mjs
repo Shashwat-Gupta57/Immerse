@@ -1,6 +1,8 @@
 // Writes web/llms.txt: the guide below plus the text of web/docs/index.html, so the two can't disagree.
-// Run after editing the docs page: node tools/llms.mjs
+// Also stamps CSS and JS links with a hash, because Cloudflare keeps those files for hours.
+// Run before committing a website change: node tools/site.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 const web = new URL('../web/', import.meta.url);
 const intro = `# Immerse
 
@@ -53,7 +55,7 @@ For questions about the look of immerse.talken.in, or for building something in 
 - Pictures: the demo pages, mountains and stars are SVG made in code. There are no stock images.
 - Buttons: lean toward the pointer, light up under it, and get framed on hover.
 - Motion: turned off or reduced for visitors whose system asks for less motion.
-- Built with: plain HTML, CSS and JavaScript. No framework, libraries, build step, cookies or analytics code. Hosted on GitHub Pages behind Cloudflare.
+- Built with: plain HTML, CSS and JavaScript. No framework, libraries or build step. The site's own code sets no cookies and has no analytics. Hosted on GitHub Pages behind Cloudflare.
 - Files: index.html, style.css and main.js for the home page; docs/ for the documentation.
 
 ---
@@ -83,3 +85,9 @@ const n = s => s.split('<section ').length - 1;
 if (out.split('\n### ').length - 1 !== n(html)) throw new Error('a docs section is missing from llms.txt');
 writeFileSync(new URL('llms.txt', web), intro + out);
 console.log(`web/llms.txt: ${n(html)} sections`);
+
+for (const page of ['index.html', 'docs/index.html']) {
+  const at = new URL(page, web);
+  writeFileSync(at, readFileSync(at, 'utf8').replace(/((?:href|src)=")([\w./-]+\.(?:css|js))(?:\?v=\w+)?"/g, (_, attr, file) =>
+    `${attr}${file}?v=${createHash('sha256').update(readFileSync(new URL(file, at), 'utf8').replace(/\r\n/g, '\n')).digest('hex').slice(0, 8)}"`));
+}
