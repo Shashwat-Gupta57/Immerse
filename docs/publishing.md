@@ -19,6 +19,17 @@ A new publisher account can have two published extensions. Google can raise the 
 
 New permissions in an update can disable the extension until users accept them, so plan them early. If what the extension does with data changes, update its `PRIVACY.md` and the dashboard's privacy answers in the same release.
 
+## Website
+
+[immerse.talken.in](https://immerse.talken.in) is plain HTML, CSS and JavaScript. Its source is the `web/` folder on the `web` branch, and GitHub Pages serves the `gh-pages` branch, which holds only the contents of that folder. To publish a change, commit it on `web`, then run:
+
+```
+git push origin web
+git subtree push --prefix web origin gh-pages
+```
+
+`web/CNAME` sets the domain. Its DNS record is in Cloudflare.
+
 ## Rules that shaped the Tab switcher
 
 - Screenshots and tab addresses count as user data even when they never leave the device, so there's a privacy policy and the welcome page asks before the first screenshot.

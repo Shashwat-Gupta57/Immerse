@@ -3,6 +3,8 @@
   <h1>Immerse</h1>
   <p>A Windows-style Alt+Tab switcher for Chrome tabs, with page previews, plus a site blocker with custom block pages.</p>
   <p>
+    <a href="https://immerse.talken.in"><b>Website</b></a> ·
+    <a href="https://chromewebstore.google.com/detail/fhnjapmkllffdgbdkbogbcldiljnfadg">Chrome Web Store</a> ·
     <a href="https://github.com/Shashwat-Gupta57/Immerse/releases">Download</a> ·
     <a href="https://github.com/Shashwat-Gupta57/Immerse/blob/main/docs/README.md">Docs</a> ·
     <a href="https://github.com/Shashwat-Gupta57/Immerse/blob/main/PRIVACY.md">Privacy</a> ·
@@ -12,7 +14,7 @@
 
 ![The switcher showing six open tabs as cards, one of them sleeping](https://raw.githubusercontent.com/Shashwat-Gupta57/Immerse/main/docs/images/switcher.png)
 
-> **Immerse is in testing.** It isn't on the Chrome Web Store yet, so you install it by hand, and updates don't arrive automatically.
+> **The Tab switcher is on the [Chrome Web Store](https://chromewebstore.google.com/detail/fhnjapmkllffdgbdkbogbcldiljnfadg).** Installing it there is easiest, and it updates itself. See it in action at [immerse.talken.in](https://immerse.talken.in).
 
 > **Immerse is becoming two extensions:** [Tab switcher](https://github.com/Shashwat-Gupta57/Immerse/tree/main/tab-switcher) and [Site blocker](https://github.com/Shashwat-Gupta57/Immerse/tree/main/site-blocker). The combined version described below is the last of its kind; new work happens in the two folders.
 
@@ -35,6 +37,10 @@
 ## Install
 
 You need Chrome 130 or newer.
+
+**Tab switcher:** [add it from the Chrome Web Store](https://chromewebstore.google.com/detail/fhnjapmkllffdgbdkbogbcldiljnfadg).
+
+**Combined version with the Site blocker:** install it by hand. Don't run it together with the store version, because both use Alt+Q.
 
 1. Download `immerse-<version>.zip` from [Releases](https://github.com/Shashwat-Gupta57/Immerse/releases). Don't pick "Source code".
 2. Right-click it and choose **Extract All**. Keep the folder somewhere permanent: if you move or delete it, the extension stops working.

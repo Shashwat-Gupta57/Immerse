@@ -1,8 +1,12 @@
 # Installation
 
-Immerse needs Chrome 130 or newer. It isn't on the Chrome Web Store yet.
+Immerse needs Chrome 130 or newer.
 
-## Install
+**Tab switcher:** [add it from the Chrome Web Store](https://chromewebstore.google.com/detail/fhnjapmkllffdgbdkbogbcldiljnfadg). It updates itself, so you can skip the install and update steps below.
+
+## Install the combined version by hand
+
+This is the version that includes the Site blocker. Don't run it together with the store version, because both use Alt+Q.
 
 1. Download `immerse-<version>.zip` from [Releases](https://github.com/Shashwat-Gupta57/Immerse/releases).
 2. Extract it to a permanent folder. Chrome loads the extension from there.
