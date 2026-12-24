@@ -1,3 +1,5 @@
+import { sea } from './sea.js?v=7b03f372';
+
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const root = document.documentElement;
@@ -5,24 +7,12 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const el = (tag, cls, html = '') => Object.assign(document.createElement(tag), { className: cls, innerHTML: html });
 
-/* ---------- pictures: six demo pages and the mountains, all drawn in code ---------- */
+/* ---------- pictures: six demo pages, all drawn in code ---------- */
 
-// Smooth random ridge line; the same seed always gives the same mountains.
-function ridge(seed, w, h, top, amp, freq) {
-  const rnd = i => { const s = Math.sin(i * 127.1 + seed * 311.7) * 43758.5453; return s - Math.floor(s); };
-  const noise = x => { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return rnd(i) * (1 - u) + rnd(i + 1) * u; };
-  let d = `M0 ${h}`;
-  for (let x = 0; x <= w; x += w / 240) {
-    let y = 0, a = 1, f = freq / w;
-    for (let o = 0; o < 6; o++) { y += a * (1 - Math.abs(2 * noise(x * f + o * 17) - 1)); a *= .46; f *= 2.1; }
-    d += `L${x.toFixed(1)} ${(top + amp * (1 - y / 1.85)).toFixed(1)}`;
-  }
-  return d + `L${w} ${h}Z`;
-}
-const svg = body => `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" font-family="Mona, sans-serif" font-weight="600">${body}</svg>`;
+const svg = body => `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" font-family="Figtree, sans-serif" font-weight="700">${body}</svg>`;
 const heading = (t, fill) => `<text x="24" y="42" font-size="19" letter-spacing="-.5" fill="${fill}">${t}</text>`;
 const PAGES = {
-  trip: { name: 'Weekend in the mountains', dot: '#3b7683', art: svg(`<rect width="320" height="200" fill="#16405a"/><circle cx="236" cy="58" r="17" fill="#eef5f9"/><path d="${ridge(3, 320, 200, 70, 70, 4)}" fill="#2b6274"/><path d="${ridge(8, 320, 200, 105, 60, 5)}" fill="#16394b"/><path d="${ridge(5, 320, 200, 145, 45, 6)}" fill="#0a1620"/>${heading('The mountains', '#fff')}`) },
+  trip: { name: 'Weekend at the coast', dot: '#f4805f', art: svg(`<rect width="320" height="200" fill="#ffd3a8"/><circle cx="214" cy="104" r="40" fill="#fff1cf"/><path d="M0 112H320V200H0Z" fill="#1d7f82"/><path d="M0 134Q40 126 80 134T160 134T240 134T320 134V200H0Z" fill="#12636b"/><path d="M0 160Q40 150 80 160T160 160T240 160T320 160V200H0Z" fill="#0b4650"/><path d="M150 40V122H96Q128 92 150 40Z" fill="#fff"/><path d="M156 56Q184 88 190 122H156Z" fill="#f4805f"/><path d="M84 128H204Q196 146 178 146H108Q92 146 84 128Z" fill="#06282c"/>${heading('The coast', '#06282c')}`) },
   budget: { name: 'Monthly budget', dot: '#7657f0', art: svg(`<rect width="320" height="200" fill="#fff"/>${heading('Monthly budget', '#15131f')}${[62, 40, 88, 57, 34, 104, 72].map((h, i) => `<rect x="${24 + i * 39.5}" y="${178 - h}" width="31" height="${h}" rx="6" fill="${i === 5 ? '#7657f0' : '#dcd6fa'}"/>`).join('')}`) },
   music: { name: 'Night drive playlist', dot: '#e0447c', art: svg(`<rect width="320" height="200" fill="#3a1038"/><g fill="none" stroke="#f3a7c4">${[86, 74, 62, 50, 38].map((r, i) => `<circle cx="248" cy="122" r="${r}" stroke-opacity="${.22 + i * .12}"/>`).join('')}</g><circle cx="248" cy="122" r="27" fill="#e0447c"/><circle cx="248" cy="122" r="5" fill="#3a1038"/>${heading('Night drive', '#ffe9f1')}<g fill="#ffe9f1">${[120, 88, 104, 70].map((w, i) => `<rect x="24" y="${80 + i * 25}" width="${w}" height="7" rx="3.5" opacity="${i ? .4 : 1}"/>`).join('')}</g>`) },
   recipe: { name: 'Lemon pasta for two', dot: '#efb810', art: svg(`<rect width="320" height="200" fill="#ffe27a"/><g transform="translate(232 128) rotate(14)"><circle r="76" fill="#f4b90b"/><circle r="68" fill="#fff6cf"/>${[...Array(9)].map((_, i) => `<path d="M0-8L15-54Q0-66-15-54Z" fill="#ffd12e" transform="rotate(${i * 40})"/>`).join('')}</g>${heading('Lemon pasta', '#3f2f00')}<g fill="#3f2f00" opacity=".45"><rect x="24" y="62" width="96" height="6" rx="3"/><rect x="24" y="76" width="74" height="6" rx="3"/></g>`) },
@@ -72,51 +62,10 @@ const frame = {
 };
 new ResizeObserver(() => frame.snap()).observe(document.body);
 
-/* ---------- threads: many loose lines, drawn together where the frame is ---------- */
-
-function threads(canvas, focusOf) {
-  const g = canvas.getContext('2d'), N = innerWidth < 820 ? 18 : 34;
-  let W, H, fx, fy, visible = false, running = false;
-  const size = () => {
-    const d = Math.min(devicePixelRatio, 2);
-    W = canvas.clientWidth; H = canvas.clientHeight;
-    canvas.width = W * d; canvas.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
-    fx = undefined;
-    if (!running) draw(4000);
-  };
-  const draw = now => {
-    const t = now / 1000, c = canvas.getBoundingClientRect(), f = focusOf().getBoundingClientRect();
-    const tx = f.left + f.width / 2 - c.left, ty = f.top + f.height / 2 - c.top;
-    fx = fx === undefined ? tx : fx + (tx - fx) * .06;
-    fy = fy === undefined ? ty : fy + (ty - fy) * .06;
-    const css = getComputedStyle(root), colors = [css.getPropertyValue('--tint'), css.getPropertyValue('--glow')];
-    g.clearRect(0, 0, W, H);
-    const wide = Math.max(W * .3, 260), step = W / 70;
-    for (let i = 0; i < N; i++) {
-      const u = i / (N - 1), pts = [];
-      for (let k = -1; k <= 71; k++) {
-        const x = k * step, pull = Math.exp(-(((x - fx) / wide) ** 2));
-        const loose = H * (-.12 + 1.24 * u) + Math.sin(x * .0032 + t * .32 + i * .42) * 46 + Math.sin(x * .0071 - t * .21 + i) * 14;
-        pts.push([x, loose * (1 - pull) + (fy + (u - .5) * 64) * pull]);
-      }
-      const line = (a, b) => { g.beginPath(); for (let k = a; k <= b; k++) g.lineTo(...pts[k]); g.stroke(); };
-      g.strokeStyle = colors[i % 2]; g.lineCap = 'round';
-      g.globalAlpha = .3; g.lineWidth = 1; line(0, 72);
-      // a short light runs along each thread toward and past the frame
-      const at = Math.floor(((t * (.045 + (i * 7 % 5) * .008) + i * .381) % 1.2) * 72);
-      g.globalAlpha = .85; g.lineWidth = 2; if (at < 72) line(Math.max(0, at - 5), Math.min(72, at));
-    }
-    g.globalAlpha = 1;
-  };
-  const loop = now => { if (!visible) return void (running = false); draw(now); requestAnimationFrame(loop); };
-  new ResizeObserver(size).observe(canvas);
-  if (!calm) new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !running) { running = true; requestAnimationFrame(loop); } }).observe(canvas);
-}
-
 /* ---------- hero: a working switcher ---------- */
 
 const panel = $('#heroPanel'), altKey = $('#altKey'), qKey = $('#qKey');
-let order = ['trip', 'music', 'budget', 'plants', 'recipe', 'notes'], sel = 0, open = false, timer, active = 'hero', altHeld = false;
+let order = ['plants', 'trip', 'budget', 'music', 'recipe', 'notes'], sel = 0, open = false, timer, active = 'hero', altHeld = false;
 const later = (fn, ms) => { clearTimeout(timer); timer = setTimeout(fn, ms); };
 const showPage = () => { $('#page').innerHTML = PAGES[order[0]].art; };
 function openPanel() {
@@ -162,20 +111,11 @@ addEventListener('keydown', e => {
 });
 addEventListener('keyup', e => { if (e.key === 'Alt' && altHeld) { altHeld = false; if (active === 'hero') { e.preventDefault(); commit(); } } });
 addEventListener('blur', () => { altHeld = false; });
-threads($('.hero .threads'), () => (open && panel.children[sel]) || $('#screen'));
-threads($('.end .threads'), () => $('#endBtn'));
 
 if (!calm && matchMedia('(hover: hover)').matches) {
-  const screen = $('#screen');
-  $('.hero').addEventListener('pointermove', e => {
-    screen.style.transition = 'transform .5s cubic-bezier(.2,.9,.3,1)';
-    screen.style.setProperty('--ry', (e.clientX / innerWidth - .5) * 9 + 'deg');
-    screen.style.setProperty('--rx', (.5 - e.clientY / innerHeight) * 7 + 'deg');
-  });
-  for (const b of $$('.btn')) { // buttons lean toward the pointer and light up under it
+  for (const b of $$('.btn')) { // buttons drift toward the pointer
     b.addEventListener('pointermove', e => {
       const r = b.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-      b.style.setProperty('--px', x + 'px'); b.style.setProperty('--py', y + 'px');
       b.style.setProperty('--mx', (x / r.width - .5) * 10 + 'px'); b.style.setProperty('--my', (y / r.height - .5) * 8 + 'px');
     });
     b.addEventListener('pointerleave', () => { b.style.setProperty('--mx', '0px'); b.style.setProperty('--my', '0px'); });
@@ -184,10 +124,8 @@ if (!calm && matchMedia('(hover: hover)').matches) {
 
 /* ---------- hold, tap, let go: driven by scrolling ---------- */
 
-const scene = $('.scene'), stage = $('.stage'), wins = $$('.win'), night = $('.night'), steps = $$('.step');
-$('.ridges').innerHTML = [['#2f6879', 12, 40, 330, 5, 190], ['#1f4f63', 4, 150, 270, 6, 200], ['#143647', 9, 250, 220, 7, 230], ['#0a1620', 21, 370, 150, 8, 260]]
-  .map(([c, seed, top, amp, freq, d]) => `<svg viewBox="0 0 1440 600" preserveAspectRatio="${innerWidth < 820 ? 'xMidYMax slice' : 'none'}" style="--d:${d}px"><path d="${ridge(seed, 1440, 600, top, amp, freq)}" fill="${c}"/></svg>`).join('');
-$('.stars').innerHTML = `<svg viewBox="0 0 1440 540" preserveAspectRatio="xMidYMid slice" fill="#fff">${[...Array(110)].map((_, i) => { const r = n => { const s = Math.sin(i * n) * 9999; return s - Math.floor(s); }; return `<circle cx="${(r(12.9) * 1440).toFixed()}" cy="${(r(78.2) * 540).toFixed()}" r="${(.4 + r(3.7) * 1.1).toFixed(1)}" opacity="${(.3 + r(5.1) * .7).toFixed(2)}"/>`; }).join('')}</svg>`;
+const scene = $('.scene'), stage = $('.stage'), wins = $$('.win'), rim = $('.rim'), steps = $$('.step');
+const cam = { hole: [0, 0, 0, 0], radius: 0, under: false, rise: 0, depth: 0 };
 let picked = 1;
 function playScene() {
   const p = clamp(-scene.getBoundingClientRect().top / (scene.offsetHeight - innerHeight));
@@ -197,13 +135,16 @@ function playScene() {
   $('#sQ').classList.toggle('down', (p > .25 && p < .31) || (p > .39 && p < .45));
   wins.forEach((w, i) => w.style.setProperty('--o', clamp((p - .03 - Math.abs(i - 1) * .02) / .08)));
   const shown = clamp((p - .05) / .08);
-  // the middle window is really this full-screen scene seen through a hole, so it opens without any blur
+  // The middle window is a hole in the sky: the shader draws the water inside it, and it grows until you're under.
   let k = clamp((p - .57) / .27); k = k * k * (3 - 2 * k);
-  const w = wins[2], row = w.offsetParent, x = row.offsetLeft + w.offsetLeft, y = row.offsetTop + w.offsetTop;
-  const cut = [y, stage.offsetWidth - x - w.offsetWidth, stage.offsetHeight - y - w.offsetHeight, x].map(v => v * (1 - k) + 'px').join(' ');
-  night.style.clipPath = `inset(${cut} round ${18 * (1 - k)}px)`;
-  night.style.opacity = shown;
-  night.style.setProperty('--par', clamp((p - .5) / .5));
+  const w = wins[2], row = w.offsetParent, x = row.offsetLeft + w.offsetLeft, y = row.offsetTop + w.offsetTop, top = stage.getBoundingClientRect().top;
+  const mix = (a, b) => a * (1 - k) + b * k, box = [mix(x, 0), mix(y, 0), mix(w.offsetWidth, stage.offsetWidth), mix(w.offsetHeight, stage.offsetHeight)];
+  const rise = 1 - shown, open = [box[0] + box[2] * rise / 2, box[1] + box[3] * rise / 2, box[2] * shown, box[3] * shown];
+  cam.hole = shown ? [open[0], open[1] + top, open[2], open[3]] : [0, 0, 0, 0];
+  cam.radius = Math.min(26 * (1 - k), open[3] / 2);
+  cam.under = p >= 1 || k === 1;
+  Object.assign(rim.style, { left: open[0] + 'px', top: open[1] + 'px', width: open[2] + 'px', height: open[3] + 'px', borderRadius: cam.radius + 'px', opacity: k < 1 ? shown : 0 });
+  stage.style.setProperty('--k', k);
   stage.classList.toggle('zooming', k > .1 && k < .8); // the window's edge is crossing the words
   stage.classList.toggle('lit', k > .5);
   const pick = p < .39 ? 1 : 2;
@@ -256,12 +197,12 @@ new ResizeObserver(layout).observe(desk);
 
 const PRESETS = ['#8ab4f8', '#7c9cff', '#a78bfa', '#c084fc', '#f472b6', '#fb7185', '#f97316', '#fbbf24', '#a3e635', '#34d399', '#2dd4bf', '#22d3ee', '#38bdf8', '#f5d0a9', '#e2e8f0'];
 const NAMES = ['Sky', 'Periwinkle', 'Violet', 'Orchid', 'Pink', 'Coral', 'Orange', 'Amber', 'Lime', 'Green', 'Teal', 'Cyan', 'Azure', 'Sand', 'Silver'];
-const chosen = { tint: '#a78bfa', glow: '#22d3ee' };
+const chosen = { tint: '#fbbf24', glow: '#f97316' };
 let role = 'tint';
 const swatches = PRESETS.map((c, i) => {
   const b = el('button', 'swatch');
-  b.type = 'button'; b.style.setProperty('--c', c); b.setAttribute('aria-label', NAMES[i]);
-  b.onclick = () => { chosen[role] = c; root.style.setProperty('--' + role, c); mark(); frame.to(b); };
+  b.type = 'button'; b.style.setProperty('--c', c); b.style.setProperty('--i', i); b.setAttribute('aria-label', NAMES[i]);
+  b.onclick = () => { chosen[role] = c; root.style.setProperty('--' + role, c); mark(); frame.to(b); repaint(); };
   return b;
 });
 const current = () => swatches[PRESETS.indexOf(chosen[role])];
@@ -304,29 +245,72 @@ const HOME = {
 const onMiddle = new IntersectionObserver(es => {
   for (const e of es) if (e.isIntersecting) {
     active = e.target.dataset.section;
-    if (active === 'scene') { frame.hide(); picked = 0; playScene(); } else frame.to(HOME[active]());
+    if (active === 'scene') { frame.hide(); picked = 0; playScene(); } else if (active === 'end') { frame.hide(); playEnd(); } else frame.to(HOME[active]());
   }
 }, { rootMargin: '-55% 0px -45% 0px' });
 $$('[data-section]').forEach(s => onMiddle.observe(s));
 
-if (!calm && innerWidth > 820) {
-  const heads = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    heads.unobserve(e.target);
-    e.target.classList.add('seen'); e.target.classList.remove('pre');
-  }), { threshold: .4 });
-  for (const h of $$('.wide')) { h.classList.add('pre'); h.offsetWidth; heads.observe(h); }
+// Headlines come into focus as if the water in front of them went still.
+if (!calm) {
+  const NS = 'http://www.w3.org/2000/svg', defs = document.body.appendChild(document.createElementNS(NS, 'svg'));
+  defs.setAttribute('width', 0); defs.setAttribute('height', 0); defs.style.position = 'absolute'; defs.setAttribute('aria-hidden', true);
+  let n = 0;
+  const settle = h => {
+    const id = 'ripple' + n++, f = document.createElementNS(NS, 'filter');
+    f.id = id;
+    for (const [k, v] of Object.entries({ x: '-10%', y: '-30%', width: '120%', height: '160%' })) f.setAttribute(k, v);
+    f.innerHTML = `<feTurbulence type="fractalNoise" baseFrequency=".008 .035" numOctaves="2" seed="${n}"/><feDisplacementMap in="SourceGraphic" xChannelSelector="R" yChannelSelector="G" scale="90"/>`;
+    defs.append(f);
+    h.style.filter = `url(#${id})`;
+    h.classList.add('seen'); h.classList.remove('pre');
+    const map = f.lastChild, t0 = performance.now();
+    const step = now => {
+      const t = clamp((now - t0) / 1500);
+      if (t === 1) { h.style.filter = ''; f.remove(); return; }
+      map.setAttribute('scale', 90 * (1 - t) ** 3); requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const heads = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { heads.unobserve(e.target); settle(e.target); } }), { threshold: .4 });
+  for (const h of $$('.wide')) if (!h.closest('.end')) { h.classList.add('pre'); heads.observe(h); }
 }
 
-const nav = $('.nav'), dark = $('.sleep');
+/* ---------- coming back up ---------- */
+
+const end = $('.end'), shore = $('.shore');
+function playEnd() {
+  const p = clamp(-end.getBoundingClientRect().top / (end.offsetHeight - innerHeight));
+  cam.rise = clamp((p - .05) / .75);
+  shore.style.clipPath = `inset(-20px 0 ${100 - clamp(cam.rise * 1.14 - .08) * 100}% 0)`;
+  shore.inert = cam.rise < .8;
+  if (active === 'end' && !frame.target === cam.rise > .85) cam.rise > .85 ? frame.to($('#endBtn')) : frame.hide();
+}
+
+const nav = $('.nav'), probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+const css = getComputedStyle(root);
+const rgb = name => { probe.fillStyle = css.getPropertyValue(name); probe.fillRect(0, 0, 1, 1); return [...probe.getImageData(0, 0, 1, 1).data].slice(0, 3).map(v => v / 255); };
+const lamp = [innerWidth / 2, innerHeight / 2];
+let glow = 0;
+const repaint = sea($('#sea'), calm, () => {
+  const r = ring.getBoundingClientRect(), on = frame.target && r.width, ease = calm ? 1 : .08;
+  if (on) { lamp[0] += (r.left + r.width / 2 - lamp[0]) * ease; lamp[1] += (r.top + r.height / 2 - lamp[1]) * ease; }
+  glow += ((on ? 1 : 0) - glow) * ease;
+  return { ...cam, scroll: scrollY / innerHeight, lamp, glow, tint: rgb('--tint'), halo: rgb('--glow') };
+});
 let queued = false;
 function onScroll() {
   queued = false;
-  playScene();
+  playScene(); playEnd();
+  const from = scene.offsetTop + scene.offsetHeight - innerHeight;
+  cam.depth = clamp((scrollY - from) / (end.offsetTop - from));
+  const under = stage.classList.contains('lit') && cam.rise < .12;
   nav.classList.toggle('stuck', scrollY > 30);
-  nav.classList.toggle('dark', dark.getBoundingClientRect().bottom > 90 && (dark.getBoundingClientRect().top < 40 || (stage.classList.contains('lit') && scene.getBoundingClientRect().top < 0)));
+  nav.classList.toggle('dark', under);
+  root.classList.toggle('under', cam.under && !cam.rise);
+  repaint();
 }
 const queue = () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } };
 addEventListener('scroll', queue, { passive: true });
 addEventListener('resize', queue);
 onScroll();
+if (calm) root.addEventListener('transitionend', repaint);
