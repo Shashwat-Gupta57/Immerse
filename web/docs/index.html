@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Immerse docs: install, shortcuts, settings and fixes</title>
+<meta name="description" content="How to install Immerse, switch tabs with Alt+Q, change every setting, fix problems, and how the extension works inside.">
+<link rel="canonical" href="https://immerse.talken.in/docs/">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="The same docs as plain text, for AI assistants">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://immerse.talken.in/docs/">
+<meta property="og:title" content="Immerse docs">
+<meta property="og:description" content="Install it, use it, change every setting, and fix problems.">
+<meta property="og:image" content="https://immerse.talken.in/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f8fb">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="docs.css">
+<script type="module" src="docs.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#content">Skip to content</a>
+<header class="nav stuck">
+  <a class="brand" href="../"><img src="../img/icon.svg" alt="" width="36" height="36">Immerse</a>
+  <nav aria-label="Main">
+    <a href="../">Home</a>
+    <a href="./" aria-current="page">Docs</a>
+    <a href="https://github.com/Shashwat-Gupta57/Immerse">GitHub</a>
+  </nav>
+  <a class="btn small" href="https://chromewebstore.google.com/detail/fhnjapmkllffdgbdkbogbcldiljnfadg"><span>Add to Chrome</span></a>
+</header>
+
+<div class="ask">
+  <h1 class="wide">What do you want to do?</h1>
+  <div class="find" role="search">
+    <input id="find" type="search" placeholder="Try “change the shortcut” or “no preview”" aria-label="Search the docs" autocomplete="off" aria-controls="found">
+    <kbd aria-hidden="true">/</kbd>
+    <div id="found" role="status"></div>
+  </div>
+</div>
+
+<div class="layout">
+<details class="side" open><summary>On this page</summary><nav id="toc" aria-label="Docs sections"></nav></details>
+
+<main id="content">
+
+<h2 id="start">Get started</h2>
+
+<section id="what-is-immerse" data-words="free price cost">
+<h3>What Immerse is</h3>
+<p>Immerse is a tab switcher for Chrome that works like Alt+Tab on Windows. Hold <kbd>Alt</kbd>, tap <kbd>Q</kbd>, and your open tabs appear as pictures of their pages, with the most recently used first. Let go of <kbd>Alt</kbd> and you're on the tab you picked.</p>
+<p>It's free and open source. There are no accounts, ads or tracking.</p>
+<img src="switcher.webp" width="1280" height="800" alt="The switcher open over a web page, showing six tabs as cards. The second card is framed and has buttons to sleep or close it.">
+</section>
+
+<section id="install" data-words="download update add get">
+<h3>Install it</h3>
+<p>You need Chrome 130 or newer on a computer.</p>
+<ol>
+<li>Open <a href="https://chromewebstore.google.com/detail/fhnjapmkllffdgbdkbogbcldiljnfadg">Immerse on the Chrome Web Store</a>.</li>
+<li>Click <b>Add to Chrome</b>, then <b>Add extension</b>.</li>
+<li>A welcome page opens. Choose <b>Allow previews</b> or <b>Use icons only</b>. You can change this later.</li>
+</ol>
+<p>Chrome keeps it up to date by itself.</p>
+</section>
+
+<section id="first-switch">
+<h3>Make your first switch</h3>
+<ol>
+<li>Open three or four websites and look at each one once, so each gets a preview.</li>
+<li>Hold <kbd>Alt</kbd> and keep holding it.</li>
+<li>Tap <kbd>Q</kbd>. The switcher opens with your previous tab framed. Each tap moves the frame to the next tab.</li>
+<li>Let go of <kbd>Alt</kbd>. You're on the framed tab.</li>
+</ol>
+</section>
+
+<section id="pin">
+<h3>Pin the icon to the toolbar</h3>
+<p>All the settings are behind the Immerse icon, so it helps to keep it visible.</p>
+<ol>
+<li>Click the puzzle piece at the top right of Chrome.</li>
+<li>Click the pin next to Immerse.</li>
+</ol>
+</section>
+
+<section id="versions">
+<h3>Which version do I have?</h3>
+<p>Immerse began as one extension and is now two separate ones.</p>
+<table>
+<thead><tr><th>Version</th><th>What's in it</th><th>Where to get it</th></tr></thead>
+<tbody>
+<tr><td>Tab switcher</td><td>The tab switcher</td><td>Chrome Web Store</td></tr>
+<tr><td>Site blocker</td><td>The site blocker</td><td>Not in the store yet. The code is on GitHub</td></tr>
+<tr><td>Combined 1.3.1</td><td>Both</td><td>GitHub releases, installed by hand</td></tr>
+</tbody>
+</table>
+<p>These docs describe the Tab switcher from the store unless a section says otherwise. Don't run the combined version together with it, because both use Alt+Q.</p>
+</section>
+
+<h2 id="use">Use the switcher</h2>
+
+<section id="shortcuts" data-words="hotkeys keybinds">
+<h3>All keyboard shortcuts</h3>
+<table>
+<thead><tr><th>Keys</th><th>What happens</th></tr></thead>
+<tbody>
+<tr><td><kbd>Alt</kbd> + <kbd>Q</kbd>, keep Alt held</td><td>Opens the switcher. Each Q moves to the next tab</td></tr>
+<tr><td><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>Q</kbd></td><td>Moves to the previous tab</td></tr>
+<tr><td>Let go of <kbd>Alt</kbd>, or <kbd>Enter</kbd></td><td>Switches to the framed tab</td></tr>
+<tr><td>Arrow keys, or <kbd>Tab</kbd></td><td>Moves the frame while the switcher is open</td></tr>
+<tr><td><kbd>Delete</kbd></td><td>Closes the framed tab</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>Cancels and stays where you were</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>.</kbd></td><td>A second shortcut for the next tab. Let go of Ctrl to switch</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>.</kbd></td><td>A second shortcut for the previous tab</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="go-back">
+<h3>Jump back to the last tab</h3>
+<p>Tap <kbd>Alt</kbd>+<kbd>Q</kbd> once, quickly. The previous tab is always first in line, so doing it again flips you back.</p>
+</section>
+
+<section id="mouse">
+<h3>Pick a tab with the mouse</h3>
+<p>Keep <kbd>Alt</kbd> held and click a card. Click outside the switcher to cancel.</p>
+</section>
+
+<section id="close-a-tab">
+<h3>Close a tab</h3>
+<p>Keep <kbd>Alt</kbd> held, point at a card and click its ×. For the framed tab you can press <kbd>Delete</kbd>. The switcher stays open, so you can close several in a row.</p>
+<p>The tab you're on has no × when the switcher is drawn on the page, because closing it would close the switcher too.</p>
+</section>
+
+<section id="sleep-a-tab" data-words="ram suspend discard unload">
+<h3>Put a tab to sleep to free memory</h3>
+<p>Keep <kbd>Alt</kbd> held and click the moon on a card. Chrome unloads that page. The tab stays in the tab strip with a grey icon, and the switcher labels it Sleeping.</p>
+<p>Open the tab to wake it. The page loads again, so <b>save your work there first</b>. A half-filled form can be lost.</p>
+<p>You can't put the tab you're on to sleep.</p>
+</section>
+
+<section id="which-tabs">
+<h3>Which tabs are shown, and in what order</h3>
+<p>The switcher shows every tab in the current window, with the most recently used first. Tabs in other windows aren't included.</p>
+<p>The cards are always as large as they can be while everything still fits, so there is nothing to scroll.</p>
+</section>
+
+<section id="leave-chrome">
+<h3>What happens if I switch to another app</h3>
+<p>If Chrome loses focus while the switcher is open, it switches to the framed tab and closes. Windows does the same with Alt+Tab.</p>
+</section>
+
+<h2 id="previews">Previews</h2>
+
+<section id="how-previews-work">
+<h3>When a tab gets its preview</h3>
+<p>Chrome only lets an extension photograph the tab that's on screen. So a tab gets its preview the first time you view it, and a new one when you come back to it or open the switcher on it. Until then the card shows the site's icon.</p>
+</section>
+
+<section id="fill-previews">
+<h3>Fill in missing previews</h3>
+<ol>
+<li>Click the Immerse icon.</li>
+<li>Click <b>Capture missing previews</b>.</li>
+</ol>
+<p>Immerse flips through your tabs once and returns to the one you were on. It skips sleeping tabs, because showing them would load them again.</p>
+</section>
+
+<section id="turn-previews-on-off" data-words="disable enable screenshots thumbnails">
+<h3>Turn previews on or off</h3>
+<ol>
+<li>Click the Immerse icon.</li>
+<li>Under <b>Previews</b>, switch <b>Page previews</b> on or off.</li>
+</ol>
+<p>Turning them off deletes the previews it has. The switcher keeps working and shows site icons.</p>
+</section>
+
+<section id="no-preview" data-words="missing thumbnail">
+<h3>Pages that never have a preview</h3>
+<p>Chrome's own pages, such as settings, the new tab page and the Chrome Web Store, can't be photographed. They always show an icon.</p>
+</section>
+
+<h2 id="settings">Change the settings</h2>
+
+<section id="open-settings">
+<h3>Open the settings</h3>
+<p>Click the Immerse icon in the toolbar. If you can't see it, click the puzzle piece first. Changes are saved right away, so there's no save button.</p>
+<img class="tall" src="control-center.webp" width="680" height="2074" alt="The settings panel with frame colors, panel color, transparency, aurora glow, animation, Ctrl+N and preview settings.">
+</section>
+
+<section id="change-shortcut" data-words="hotkey keybind keyboard keys customize">
+<h3>Change the shortcut</h3>
+<ol>
+<li>Click the Immerse icon, then <b>Change shortcut</b>. You can also paste <code class="copy">chrome://extensions/shortcuts</code> into the address bar.</li>
+<li>Find Immerse and click the pencil next to <b>Open switcher / next tab</b>.</li>
+<li>Press the keys you want.</li>
+</ol>
+<p>Use a shortcut that includes <kbd>Alt</kbd> or <kbd>Ctrl</kbd>. Letting go of that key is what makes the switch.</p>
+</section>
+
+<section id="ctrl-tab">
+<h3>Use Ctrl+Tab on Windows</h3>
+<p>Chrome keeps Ctrl+Tab for itself, so no extension can have it. A small helper script can pass it on to Immerse.</p>
+<ol>
+<li>Install <a href="https://www.autohotkey.com/">AutoHotkey v2</a>.</li>
+<li>Download <a href="https://github.com/Shashwat-Gupta57/Immerse/blob/main/tools/ctrl-tab.ahk">ctrl-tab.ahk</a> from GitHub and double-click it.</li>
+<li>At <code class="copy">chrome://extensions/shortcuts</code>, check that Immerse has Ctrl+Period and Ctrl+Shift+Period.</li>
+<li>To start it with Windows, press Win+R, type <code class="copy">shell:startup</code>, and put a shortcut to the script in that folder.</li>
+</ol>
+<p>The script works only while Chrome is in front. Exit it from its icon near the clock to get Chrome's normal Ctrl+Tab back.</p>
+</section>
+
+<section id="frame-color" data-words="theme colour border">
+<h3>Change the frame color</h3>
+<p>Under <b>Frame color</b>, click one of the 15 colors. For any other color, click the box next to <b>Custom</b>.</p>
+</section>
+
+<section id="edit-palette">
+<h3>Replace the 15 colors with your own</h3>
+<ol>
+<li>Click <b>Edit palette</b>.</li>
+<li>Click a color and choose its replacement.</li>
+<li>Click <b>Done</b>.</li>
+</ol>
+<p><b>Reset</b>, which appears while you're editing, brings back the original 15.</p>
+</section>
+
+<section id="glow">
+<h3>Add a glow in a second color</h3>
+<ol>
+<li>Under <b>Dual tone</b>, turn on <b>Aurora glow</b>.</li>
+<li>Under <b>Frame color</b>, click <b>Secondary</b> and pick the glow's color.</li>
+</ol>
+<p><b>Secondary</b> can only be clicked while Aurora glow is on.</p>
+</section>
+
+<section id="panel" data-words="dark mode light mode theme background opacity colour">
+<h3>Change the panel color and transparency</h3>
+<p>Under <b>Panel</b>, click the color box, or drag <b>Transparency</b> from 0% (solid) to 80%. <b>Default</b> undoes both. On a light panel the titles turn dark so you can still read them.</p>
+</section>
+
+<section id="animation" data-words="speed motion">
+<h3>Change how the frame moves</h3>
+<p>Pick one under <b>Animation</b>. The small preview at the top of the settings shows it.</p>
+<table>
+<thead><tr><th>Animation</th><th>Time</th><th>Feel</th></tr></thead>
+<tbody>
+<tr><td>Glide</td><td>150 ms</td><td>Quick start, soft stop. The default</td></tr>
+<tr><td>Spring</td><td>320 ms</td><td>Goes slightly past the card and settles back</td></tr>
+<tr><td>Silk</td><td>260 ms</td><td>Slow at both ends</td></tr>
+<tr><td>Swift</td><td>90 ms</td><td>Very short</td></tr>
+<tr><td>Instant</td><td>0 ms</td><td>No movement</td></tr>
+</tbody>
+</table>
+<p>If your computer is set to reduce motion, the frame jumps without animating.</p>
+</section>
+
+<section id="ctrl-n">
+<h3>Make Ctrl+N open a tab</h3>
+<p>Under <b>Windows</b>, turn on <b>Ctrl+N opens a tab</b>. A new empty window then becomes a tab in the window you were using.</p>
+<p>The window can flash for a moment, because Chrome opens it before Immerse can move it. <b>New window</b> in Chrome's menu is affected too. Incognito windows aren't.</p>
+</section>
+
+<section id="defaults">
+<h3>Every setting and its default</h3>
+<table>
+<thead><tr><th>Setting</th><th>Default</th><th>Choices</th></tr></thead>
+<tbody>
+<tr><td>Primary color</td><td>#8AB4F8</td><td>Any color</td></tr>
+<tr><td>Secondary color</td><td>#C084FC</td><td>Any color, with Aurora glow on</td></tr>
+<tr><td>Aurora glow</td><td>Off</td><td>On, off</td></tr>
+<tr><td>Panel color</td><td>#242426</td><td>Any color</td></tr>
+<tr><td>Transparency</td><td>18%</td><td>0% to 80%</td></tr>
+<tr><td>Animation</td><td>Glide</td><td>Glide, Spring, Silk, Swift, Instant</td></tr>
+<tr><td>Ctrl+N opens a tab</td><td>Off</td><td>On, off</td></tr>
+<tr><td>Page previews</td><td>Off until you allow them</td><td>On, off</td></tr>
+<tr><td>Shortcut</td><td>Alt+Q</td><td>Set in Chrome</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="other-computers" data-words="sync laptop">
+<h3>Use the same settings on another computer</h3>
+<p>If Chrome sync is on, your colors, animation and Ctrl+N choice follow your Google account. Whether previews are allowed stays on each computer, so you're asked again there.</p>
+</section>
+
+<h2 id="privacy">Privacy and permissions</h2>
+
+<section id="what-it-sees" data-words="data safe tracking spy">
+<h3>What Immerse sees and keeps</h3>
+<table>
+<thead><tr><th>What</th><th>Why</th><th>Where it stays</th></tr></thead>
+<tbody>
+<tr><td>Small screenshots of pages you view, if you allow them</td><td>Previews</td><td>In your computer's memory. Gone when you close the tab, turn previews off or close Chrome</td></tr>
+<tr><td>Titles, addresses and icons of open tabs</td><td>The list in the switcher</td><td>Not saved, except the address kept with a preview</td></tr>
+<tr><td>Alt and Ctrl being pressed</td><td>Opening without a delay</td><td>Not saved. Other keys are ignored on web pages</td></tr>
+<tr><td>Whether a page changed</td><td>Skipping needless screenshots</td><td>A yes or no in memory. What you type isn't read</td></tr>
+<tr><td>Your settings</td><td>Remembering them</td><td>Chrome's sync storage</td></tr>
+</tbody>
+</table>
+<p>Nothing is sent to the developer or anyone else. Immerse has no servers. The full text is in the <a href="https://github.com/Shashwat-Gupta57/Immerse/blob/main/tab-switcher/PRIVACY.md">privacy policy</a>.</p>
+</section>
+
+<section id="permissions">
+<h3>Why it asks for each permission</h3>
+<table>
+<thead><tr><th>Permission</th><th>Used for</th></tr></thead>
+<tbody>
+<tr><td>Access to all sites</td><td>Showing the switcher on whichever page you're on, and taking previews</td></tr>
+<tr><td><code>tabs</code></td><td>Listing, switching, closing and sleeping tabs</td></tr>
+<tr><td><code>scripting</code></td><td>Drawing the switcher on the page, and greying a sleeping tab's icon</td></tr>
+<tr><td><code>storage</code></td><td>Keeping previews in memory and saving settings</td></tr>
+<tr><td><code>favicon</code></td><td>Showing site icons</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="incognito">
+<h3>Use it in Incognito</h3>
+<p>Chrome keeps extensions out of Incognito unless you allow them. Open <code class="copy">chrome://extensions</code>, click <b>Details</b> on Immerse, and turn on <b>Allow in Incognito</b>. Previews are still kept in memory only.</p>
+</section>
+
+<section id="remove" data-words="uninstall delete">
+<h3>Remove Immerse</h3>
+<p>Right-click its icon and choose <b>Remove from Chrome</b>. Sleeping tabs stay open and load normally when you click them.</p>
+</section>
+
+<h2 id="fix">Fix a problem</h2>
+
+<section id="shortcut-does-nothing" data-words="not working broken hotkey stopped">
+<h3>Alt+Q does nothing</h3>
+<ol>
+<li>Open <code class="copy">chrome://extensions/shortcuts</code> and check that Immerse has a shortcut. If the box is empty, another extension probably took Alt+Q first. Set it again there.</li>
+<li>If you also have the combined version from GitHub, turn one of the two off.</li>
+<li>Check that another program on your computer isn't using the same keys.</li>
+</ol>
+</section>
+
+<section id="only-icons" data-words="missing preview thumbnail not working">
+<h3>Cards show icons, not pictures</h3>
+<ul>
+<li>Check that <b>Page previews</b> is on in the settings.</li>
+<li>View the tab once, or use <b>Capture missing previews</b>.</li>
+<li>Chrome's own pages always show an icon.</li>
+</ul>
+</section>
+
+<section id="previews-disappeared">
+<h3>My previews disappeared</h3>
+<p>They're kept in memory, so they're gone after you restart Chrome. Chrome also gives an extension 10 MB of this memory. If it fills up, Immerse clears all previews and starts again.</p>
+</section>
+
+<section id="old-preview">
+<h3>A preview looks out of date</h3>
+<p>Immerse takes a new screenshot only when it notices the page changed. Hover effects and canvas animations can slip past it. Visit the tab again to refresh its preview.</p>
+</section>
+
+<section id="opens-as-window">
+<h3>It opens as a separate window</h3>
+<p>That's expected on Chrome's own pages, the Chrome Web Store, and sites that refuse embedded content, such as WhatsApp Web. Immerse isn't allowed to draw there, so it opens a window. Everything works the same, a little slower.</p>
+</section>
+
+<section id="lost-work">
+<h3>A sleeping tab lost what I typed</h3>
+<p>Waking a tab loads its page again, so text that wasn't saved can't be brought back by Immerse. Save before you put a tab to sleep.</p>
+</section>
+
+<section id="slow" data-words="lag laggy performance">
+<h3>It feels slow</h3>
+<ul>
+<li>Set the animation to <b>Swift</b> or <b>Instant</b>.</li>
+<li>Put tabs you don't need to sleep.</li>
+<li>Opening takes a moment longer when the cursor is in the address bar, because the page can't tell Immerse that Alt is down.</li>
+</ul>
+</section>
+
+<section id="other-browsers" data-words="opera safari android macos linux ios">
+<h3>Edge, Brave, Firefox, Mac or phone</h3>
+<p>Immerse is tested only in Chrome on Windows. Other Chromium browsers may work, but nobody has checked. Firefox and phones aren't supported.</p>
+</section>
+
+<section id="report" data-words="support contact help feedback">
+<h3>Report a bug or suggest something</h3>
+<p><a href="https://github.com/Shashwat-Gupta57/Immerse/issues">Open an issue on GitHub</a>. Say what you did, what you expected, and what happened, with your Chrome version. Issues are public, so crop or blur screenshots.</p>
+<p>For a security problem, use <b>Report a vulnerability</b> on the repository's <a href="https://github.com/Shashwat-Gupta57/Immerse/security">Security tab</a>, which is private.</p>
+</section>
+
+<h2 id="blocker">Site blocker</h2>
+
+<section id="get-blocker">
+<h3>Get the site blocker</h3>
+<p>It isn't in the Chrome Web Store yet. For now it's part of the combined version, which you install by hand.</p>
+<ol>
+<li>Download <code>immerse-1.3.1.zip</code> from <a href="https://github.com/Shashwat-Gupta57/Immerse/releases">GitHub releases</a>. Don't choose “Source code”.</li>
+<li>Extract it to a folder you'll keep. Chrome runs it from there.</li>
+<li>Open <code class="copy">chrome://extensions</code> and turn on <b>Developer mode</b>.</li>
+<li>Click <b>Load unpacked</b> and choose the folder that has <code>manifest.json</code> directly inside.</li>
+</ol>
+<p>It has its own tab switcher, so turn off the store version. Unlike the store version, it keeps previews on your disk and takes them without asking first. It doesn't update itself.</p>
+</section>
+
+<section id="block-a-site">
+<h3>Block a site, or part of one</h3>
+<p>Click the Immerse icon, then <b>Site Blocker</b>. Use the button for the site you're on, or type an address.</p>
+<ul>
+<li><code>youtube.com</code> blocks the whole site and its subdomains.</li>
+<li><code>reddit.com/r/all</code> blocks only that part.</li>
+</ul>
+</section>
+
+<section id="unlock-options">
+<h3>Choose how a site can be unlocked</h3>
+<p>Click <b>Open full settings</b> and switch options on for each site. Only those appear on the block page. With none on, there's no unlock button.</p>
+<table>
+<thead><tr><th>Option</th><th>Ends</th></tr></thead>
+<tbody>
+<tr><td>Allow for minutes (1 to 240)</td><td>When the time is up. The toolbar icon counts down</td></tr>
+<tr><td>Allow this time</td><td>When that tab leaves the site or closes</td></tr>
+<tr><td>Allow today</td><td>At midnight</td></tr>
+</tbody>
+</table>
+<p>It's a help with habits, not parental control. Anyone using the browser can switch it off.</p>
+</section>
+
+<section id="block-page">
+<h3>Design your own block page</h3>
+<p>In the full settings, paste one complete HTML file under <b>Block pages</b>, check the preview, and click <b>Save</b>. To give one site its own page, turn on <b>Own block page</b> for it. <b>Copy AI instructions</b> copies a prompt you can give to an AI assistant with your idea.</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;title&gt;Focus&lt;/title&gt;
+&lt;body style="margin:0;height:100vh;display:grid;place-items:center;background:#111;color:#eee"&gt;
+  &lt;h1&gt;Back to work. &lt;span id="site"&gt;&lt;/span&gt; can wait.&lt;/h1&gt;
+  &lt;script&gt;document.getElementById('site').textContent = window.IMMERSE.site;&lt;/script&gt;
+&lt;/body&gt;</code></pre>
+<ul>
+<li>Leave the bottom 64 pixels empty for Immerse's bar.</li>
+<li><code>window.IMMERSE.site</code> is the blocked site and <code>window.IMMERSE.url</code> the full address.</li>
+<li>The page runs in a sandbox, with no access to the extension, cookies or storage. It can load files from the internet, so paste only pages you trust.</li>
+</ul>
+</section>
+
+<h2 id="inside">How it works inside</h2>
+
+<section id="framework">
+<h3>What it's built with</h3>
+<p>No framework. Immerse is a Manifest V3 Chrome extension in plain JavaScript, HTML and CSS. It has no dependencies and no build step, so the code in the repository is the code that runs.</p>
+</section>
+
+<section id="files">
+<h3>What each file does</h3>
+<p>These are in <a href="https://github.com/Shashwat-Gupta57/Immerse/tree/main/tab-switcher"><code>tab-switcher/</code></a>.</p>
+<table>
+<thead><tr><th>File</th><th>Job</th></tr></thead>
+<tbody>
+<tr><td><code>manifest.json</code></td><td>Name, permissions and default shortcuts</td></tr>
+<tr><td><code>background.js</code></td><td>The service worker: shortcuts, previews, opening the switcher, sleeping tabs, Ctrl+N</td></tr>
+<tr><td><code>prewarm.js</code></td><td>Runs on each page. Notices Alt or Ctrl and whether the page changed</td></tr>
+<tr><td><code>switcher.html</code>, <code>switcher.js</code></td><td>The switcher itself</td></tr>
+<tr><td><code>popup.html</code>, <code>popup.js</code></td><td>The settings panel</td></tr>
+<tr><td><code>settings.js</code></td><td>Defaults, colors and animations, shared by both</td></tr>
+<tr><td><code>welcome.html</code>, <code>welcome.js</code></td><td>The first page, which asks about previews</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="opening">
+<h3>Why it opens so fast</h3>
+<ol>
+<li>When Alt or Ctrl goes down, <code>prewarm.js</code> tells the background. You haven't pressed Q yet.</li>
+<li>The background takes a screenshot if the page changed. At the same time it loads the switcher into the page as an invisible frame.</li>
+<li>When Q arrives, the frame only has to be made visible.</li>
+<li>If Q never comes, as with Ctrl+C, the frame removes itself a second after you let go. It never takes focus.</li>
+</ol>
+<p>The screenshot always finishes before the switcher shows. Otherwise the switcher would be in its own preview.</p>
+</section>
+
+<section id="preview-internals">
+<h3>How previews are made</h3>
+<p>Immerse calls <code>chrome.tabs.captureVisibleTab</code>, shrinks the picture to 720 pixels wide and stores it as a JPEG in <code>chrome.storage.session</code>, which is memory only. Chrome allows two captures a second. Before saving, Immerse checks that the tab is still on the same address, so a picture can't end up on the wrong page.</p>
+</section>
+
+<section id="layout-internals">
+<h3>How the cards are sized</h3>
+<p>The switcher tries every possible number of columns and keeps the one with the largest cards that still fit. The frame is one element that moves with a CSS transform, which the graphics card handles cheaply.</p>
+</section>
+
+<section id="sleep-internals">
+<h3>How sleeping works</h3>
+<p>It uses Chrome's own <code>chrome.tabs.discard</code>. Just before that, Immerse swaps the page's icon for a grey copy. Chrome keeps the last icon of a discarded tab, so it stays grey until the page loads again.</p>
+</section>
+
+<h2 id="develop">Change the code</h2>
+
+<section id="run-from-source">
+<h3>Run it from source</h3>
+<pre><code>git clone https://github.com/Shashwat-Gupta57/Immerse.git</code></pre>
+<ol>
+<li>Open <code class="copy">chrome://extensions</code> and turn on <b>Developer mode</b>.</li>
+<li>Click <b>Load unpacked</b> and choose the <code>tab-switcher</code> folder.</li>
+<li>After an edit, click ↻ on the extension's card. If you changed <code>prewarm.js</code>, reload your open tabs too.</li>
+</ol>
+</section>
+
+<section id="tests">
+<h3>Run the tests</h3>
+<p>You need a recent Node (it's tested on 24) and Chrome on Windows in its usual place. The tests use a throwaway profile, never yours.</p>
+<pre><code>node tests/consent-e2e.mjs       # no screenshots without permission
+node tests/e2e.mjs               # the main switcher
+node tests/prewarm-e2e.mjs       # opening instantly
+node tests/rapid-e2e.mjs         # fast key presses
+node tests/actions-e2e.mjs       # close and sleep buttons
+node tests/ctrln-fade-e2e.mjs    # Ctrl+N and the fade-in</code></pre>
+<p>Run one at a time. They can't press Chrome's real shortcuts, so try Alt+Q by hand as well.</p>
+</section>
+
+<section id="contribute">
+<h3>Contribute</h3>
+<p>Bug reports and pull requests are welcome. Open an issue before a new feature so we can agree on it first. Keep changes small, avoid new permissions, and say which tests you ran. The details are in <a href="https://github.com/Shashwat-Gupta57/Immerse/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.</p>
+</section>
+
+<section id="license" data-words="commercial copyright">
+<h3>License</h3>
+<p>Immerse is licensed under the <a href="https://github.com/Shashwat-Gupta57/Immerse/blob/main/LICENSE">GNU AGPL, version 3 only</a>. You can use, study, change and share it. If you distribute a changed version, or let people use one over a network, you have to offer them its source under the same license.</p>
+</section>
+
+<section id="for-ai">
+<h3>Point an AI assistant at Immerse</h3>
+<p>Give your assistant this address: <code class="copy">https://immerse.talken.in/llms.txt</code></p>
+<p>It has everything on this page as plain text, plus notes on how this website is designed.</p>
+</section>
+
+</main>
+</div>
+
+<footer>
+  <a class="brand" href="../"><img src="../img/icon.svg" alt="" width="30" height="30">Immerse</a>
+  <nav aria-label="Footer">
+    <a href="https://github.com/Shashwat-Gupta57/Immerse">GitHub</a>
+    <a href="https://github.com/Shashwat-Gupta57/Immerse/issues">Report a problem</a>
+    <a href="https://github.com/Shashwat-Gupta57/Immerse/blob/main/tab-switcher/PRIVACY.md">Privacy policy</a>
+    <a href="/llms.txt">For AI assistants</a>
+  </nav>
+</footer>
+</body>
+</html>

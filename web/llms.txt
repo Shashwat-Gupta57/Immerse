@@ -1,0 +1,581 @@
+# Immerse
+
+> Immerse is a free, open source tab switcher for Chrome. It works like Alt+Tab on Windows: hold Alt, tap Q, see your open tabs as page previews with the most recent first, and let go of Alt to switch.
+
+This file is for AI assistants and anyone who prefers plain text. It covers what Immerse is, how to use it, every setting, fixes for common problems, how the code works, and how the website is designed.
+
+## Links
+
+- [Website](https://immerse.talken.in/)
+- [Docs](https://immerse.talken.in/docs/): the same documentation as below, with search. Each section has its own link, given under its heading here.
+- [Install from the Chrome Web Store](https://chromewebstore.google.com/detail/fhnjapmkllffdgbdkbogbcldiljnfadg)
+- [Source code on GitHub](https://github.com/Shashwat-Gupta57/Immerse): open source, licensed AGPL-3.0-only
+- [Tab switcher source](https://github.com/Shashwat-Gupta57/Immerse/tree/main/tab-switcher)
+- [Website source](https://github.com/Shashwat-Gupta57/Immerse/tree/web/web)
+- [Privacy policy](https://github.com/Shashwat-Gupta57/Immerse/blob/main/tab-switcher/PRIVACY.md)
+- [Report a bug or ask for something](https://github.com/Shashwat-Gupta57/Immerse/issues)
+
+## Quick facts
+
+- Store name: Immerse - Tab Switcher with Previews
+- Price: free. No accounts, ads or tracking
+- Needs: Chrome 130 or newer on a computer. Tested on Windows
+- Default shortcut: Alt+Q. Changed at chrome://extensions/shortcuts
+- Built with: plain JavaScript, HTML and CSS as a Manifest V3 extension. No framework, dependencies or build step
+- License: AGPL-3.0-only
+
+## Helping someone with Immerse
+
+- To install it, send them to the Chrome Web Store link above. Installing by hand is only needed for the site blocker or for development.
+- To use it: hold Alt, tap Q until the right tab is framed, let go of Alt.
+- Settings open from the Immerse icon in Chrome's toolbar. Name the exact button or switch; they are listed under "Change the settings" below.
+- Addresses that start with chrome:// can't be opened from a link. Tell the person to paste them into the address bar.
+- Before suggesting that they put a tab to sleep, mention that the page reloads later and unsaved work on it can be lost.
+- Privacy: previews are screenshots, taken only after the person allows them. They stay in the computer's memory and are never saved to disk or sent anywhere. This is true of the store version. The older combined version from GitHub saves previews on disk and doesn't ask first.
+- The site blocker isn't in the Chrome Web Store yet.
+- If the answer isn't in this file, the source code on GitHub is public and is the final word. If something looks like a bug, point to the issues page.
+
+## How the website is designed
+
+For questions about the look of immerse.talken.in, or for building something in a similar style.
+
+- Idea: a white gallery wall. One glowing frame, the same one the extension draws around the selected tab, travels through the whole site and settles on whatever matters in each section.
+- Colors: wall #F7F8FB, ink #15131F, soft text #5A576B, lines #DFE1EA, switcher panel #242426, night #0A1620. The frame is #A78BFA with a #22D3EE glow until the visitor picks other colors.
+- Recoloring: the frame and glow are the CSS variables --tint and --glow, registered with @property so that a new color fades through the page. The 15 color choices are the extension's own.
+- Type: Mona Sans, a variable font, served from the site itself. Headlines use a wide cut (font-stretch around 120%) at weight 500 with tight spacing, and widen as they appear.
+- Hero: a working copy of the switcher. Lines drawn on a canvas run loosely across the page and gather at the selected card.
+- Scroll scene: "Hold Alt. Tap Q. Let go." is driven by scroll position. The last window opens into a full-screen night scene using clip-path, so it stays sharp. The mountains are layers that move at different speeds.
+- Tab count demo: the 2 to 30 tabs slider uses the same layout rule as the extension.
+- Pictures: the demo pages, mountains and stars are SVG made in code. There are no stock images.
+- Buttons: lean toward the pointer, light up under it, and get framed on hover.
+- Motion: turned off or reduced for visitors whose system asks for less motion.
+- Built with: plain HTML, CSS and JavaScript. No framework, libraries, build step, cookies or analytics code. Hosted on GitHub Pages behind Cloudflare.
+- Files: index.html, style.css and main.js for the home page; docs/ for the documentation.
+
+---
+
+# Documentation
+
+## Get started
+
+### What Immerse is
+
+https://immerse.talken.in/docs/#what-is-immerse
+
+Immerse is a tab switcher for Chrome that works like Alt+Tab on Windows. Hold Alt, tap Q, and your open tabs appear as pictures of their pages, with the most recently used first. Let go of Alt and you're on the tab you picked.
+
+It's free and open source. There are no accounts, ads or tracking.
+
+(Picture: The switcher open over a web page, showing six tabs as cards. The second card is framed and has buttons to sleep or close it.)
+
+### Install it
+
+https://immerse.talken.in/docs/#install
+
+You need Chrome 130 or newer on a computer.
+
+1. Open [Immerse on the Chrome Web Store](https://chromewebstore.google.com/detail/fhnjapmkllffdgbdkbogbcldiljnfadg).
+2. Click **Add to Chrome**, then **Add extension**.
+3. A welcome page opens. Choose **Allow previews** or **Use icons only**. You can change this later.
+
+Chrome keeps it up to date by itself.
+
+### Make your first switch
+
+https://immerse.talken.in/docs/#first-switch
+
+1. Open three or four websites and look at each one once, so each gets a preview.
+2. Hold Alt and keep holding it.
+3. Tap Q. The switcher opens with your previous tab framed. Each tap moves the frame to the next tab.
+4. Let go of Alt. You're on the framed tab.
+
+### Pin the icon to the toolbar
+
+https://immerse.talken.in/docs/#pin
+
+All the settings are behind the Immerse icon, so it helps to keep it visible.
+
+1. Click the puzzle piece at the top right of Chrome.
+2. Click the pin next to Immerse.
+
+### Which version do I have?
+
+https://immerse.talken.in/docs/#versions
+
+Immerse began as one extension and is now two separate ones.
+
+| Version | What's in it | Where to get it |
+|---|---|---|
+| Tab switcher | The tab switcher | Chrome Web Store |
+| Site blocker | The site blocker | Not in the store yet. The code is on GitHub |
+| Combined 1.3.1 | Both | GitHub releases, installed by hand |
+
+These docs describe the Tab switcher from the store unless a section says otherwise. Don't run the combined version together with it, because both use Alt+Q.
+
+## Use the switcher
+
+### All keyboard shortcuts
+
+https://immerse.talken.in/docs/#shortcuts
+
+| Keys | What happens |
+|---|---|
+| Alt + Q, keep Alt held | Opens the switcher. Each Q moves to the next tab |
+| Alt + Shift + Q | Moves to the previous tab |
+| Let go of Alt, or Enter | Switches to the framed tab |
+| Arrow keys, or Tab | Moves the frame while the switcher is open |
+| Delete | Closes the framed tab |
+| Esc | Cancels and stays where you were |
+| Ctrl + . | A second shortcut for the next tab. Let go of Ctrl to switch |
+| Ctrl + Shift + . | A second shortcut for the previous tab |
+
+### Jump back to the last tab
+
+https://immerse.talken.in/docs/#go-back
+
+Tap Alt+Q once, quickly. The previous tab is always first in line, so doing it again flips you back.
+
+### Pick a tab with the mouse
+
+https://immerse.talken.in/docs/#mouse
+
+Keep Alt held and click a card. Click outside the switcher to cancel.
+
+### Close a tab
+
+https://immerse.talken.in/docs/#close-a-tab
+
+Keep Alt held, point at a card and click its ×. For the framed tab you can press Delete. The switcher stays open, so you can close several in a row.
+
+The tab you're on has no × when the switcher is drawn on the page, because closing it would close the switcher too.
+
+### Put a tab to sleep to free memory
+
+https://immerse.talken.in/docs/#sleep-a-tab
+
+Keep Alt held and click the moon on a card. Chrome unloads that page. The tab stays in the tab strip with a grey icon, and the switcher labels it Sleeping.
+
+Open the tab to wake it. The page loads again, so **save your work there first**. A half-filled form can be lost.
+
+You can't put the tab you're on to sleep.
+
+### Which tabs are shown, and in what order
+
+https://immerse.talken.in/docs/#which-tabs
+
+The switcher shows every tab in the current window, with the most recently used first. Tabs in other windows aren't included.
+
+The cards are always as large as they can be while everything still fits, so there is nothing to scroll.
+
+### What happens if I switch to another app
+
+https://immerse.talken.in/docs/#leave-chrome
+
+If Chrome loses focus while the switcher is open, it switches to the framed tab and closes. Windows does the same with Alt+Tab.
+
+## Previews
+
+### When a tab gets its preview
+
+https://immerse.talken.in/docs/#how-previews-work
+
+Chrome only lets an extension photograph the tab that's on screen. So a tab gets its preview the first time you view it, and a new one when you come back to it or open the switcher on it. Until then the card shows the site's icon.
+
+### Fill in missing previews
+
+https://immerse.talken.in/docs/#fill-previews
+
+1. Click the Immerse icon.
+2. Click **Capture missing previews**.
+
+Immerse flips through your tabs once and returns to the one you were on. It skips sleeping tabs, because showing them would load them again.
+
+### Turn previews on or off
+
+https://immerse.talken.in/docs/#turn-previews-on-off
+
+1. Click the Immerse icon.
+2. Under **Previews**, switch **Page previews** on or off.
+
+Turning them off deletes the previews it has. The switcher keeps working and shows site icons.
+
+### Pages that never have a preview
+
+https://immerse.talken.in/docs/#no-preview
+
+Chrome's own pages, such as settings, the new tab page and the Chrome Web Store, can't be photographed. They always show an icon.
+
+## Change the settings
+
+### Open the settings
+
+https://immerse.talken.in/docs/#open-settings
+
+Click the Immerse icon in the toolbar. If you can't see it, click the puzzle piece first. Changes are saved right away, so there's no save button.
+
+(Picture: The settings panel with frame colors, panel color, transparency, aurora glow, animation, Ctrl+N and preview settings.)
+
+### Change the shortcut
+
+https://immerse.talken.in/docs/#change-shortcut
+
+1. Click the Immerse icon, then **Change shortcut**. You can also paste `chrome://extensions/shortcuts` into the address bar.
+2. Find Immerse and click the pencil next to **Open switcher / next tab**.
+3. Press the keys you want.
+
+Use a shortcut that includes Alt or Ctrl. Letting go of that key is what makes the switch.
+
+### Use Ctrl+Tab on Windows
+
+https://immerse.talken.in/docs/#ctrl-tab
+
+Chrome keeps Ctrl+Tab for itself, so no extension can have it. A small helper script can pass it on to Immerse.
+
+1. Install [AutoHotkey v2](https://www.autohotkey.com/).
+2. Download [ctrl-tab.ahk](https://github.com/Shashwat-Gupta57/Immerse/blob/main/tools/ctrl-tab.ahk) from GitHub and double-click it.
+3. At `chrome://extensions/shortcuts`, check that Immerse has Ctrl+Period and Ctrl+Shift+Period.
+4. To start it with Windows, press Win+R, type `shell:startup`, and put a shortcut to the script in that folder.
+
+The script works only while Chrome is in front. Exit it from its icon near the clock to get Chrome's normal Ctrl+Tab back.
+
+### Change the frame color
+
+https://immerse.talken.in/docs/#frame-color
+
+Under **Frame color**, click one of the 15 colors. For any other color, click the box next to **Custom**.
+
+### Replace the 15 colors with your own
+
+https://immerse.talken.in/docs/#edit-palette
+
+1. Click **Edit palette**.
+2. Click a color and choose its replacement.
+3. Click **Done**.
+
+**Reset**, which appears while you're editing, brings back the original 15.
+
+### Add a glow in a second color
+
+https://immerse.talken.in/docs/#glow
+
+1. Under **Dual tone**, turn on **Aurora glow**.
+2. Under **Frame color**, click **Secondary** and pick the glow's color.
+
+**Secondary** can only be clicked while Aurora glow is on.
+
+### Change the panel color and transparency
+
+https://immerse.talken.in/docs/#panel
+
+Under **Panel**, click the color box, or drag **Transparency** from 0% (solid) to 80%. **Default** undoes both. On a light panel the titles turn dark so you can still read them.
+
+### Change how the frame moves
+
+https://immerse.talken.in/docs/#animation
+
+Pick one under **Animation**. The small preview at the top of the settings shows it.
+
+| Animation | Time | Feel |
+|---|---|---|
+| Glide | 150 ms | Quick start, soft stop. The default |
+| Spring | 320 ms | Goes slightly past the card and settles back |
+| Silk | 260 ms | Slow at both ends |
+| Swift | 90 ms | Very short |
+| Instant | 0 ms | No movement |
+
+If your computer is set to reduce motion, the frame jumps without animating.
+
+### Make Ctrl+N open a tab
+
+https://immerse.talken.in/docs/#ctrl-n
+
+Under **Windows**, turn on **Ctrl+N opens a tab**. A new empty window then becomes a tab in the window you were using.
+
+The window can flash for a moment, because Chrome opens it before Immerse can move it. **New window** in Chrome's menu is affected too. Incognito windows aren't.
+
+### Every setting and its default
+
+https://immerse.talken.in/docs/#defaults
+
+| Setting | Default | Choices |
+|---|---|---|
+| Primary color | #8AB4F8 | Any color |
+| Secondary color | #C084FC | Any color, with Aurora glow on |
+| Aurora glow | Off | On, off |
+| Panel color | #242426 | Any color |
+| Transparency | 18% | 0% to 80% |
+| Animation | Glide | Glide, Spring, Silk, Swift, Instant |
+| Ctrl+N opens a tab | Off | On, off |
+| Page previews | Off until you allow them | On, off |
+| Shortcut | Alt+Q | Set in Chrome |
+
+### Use the same settings on another computer
+
+https://immerse.talken.in/docs/#other-computers
+
+If Chrome sync is on, your colors, animation and Ctrl+N choice follow your Google account. Whether previews are allowed stays on each computer, so you're asked again there.
+
+## Privacy and permissions
+
+### What Immerse sees and keeps
+
+https://immerse.talken.in/docs/#what-it-sees
+
+| What | Why | Where it stays |
+|---|---|---|
+| Small screenshots of pages you view, if you allow them | Previews | In your computer's memory. Gone when you close the tab, turn previews off or close Chrome |
+| Titles, addresses and icons of open tabs | The list in the switcher | Not saved, except the address kept with a preview |
+| Alt and Ctrl being pressed | Opening without a delay | Not saved. Other keys are ignored on web pages |
+| Whether a page changed | Skipping needless screenshots | A yes or no in memory. What you type isn't read |
+| Your settings | Remembering them | Chrome's sync storage |
+
+Nothing is sent to the developer or anyone else. Immerse has no servers. The full text is in the [privacy policy](https://github.com/Shashwat-Gupta57/Immerse/blob/main/tab-switcher/PRIVACY.md).
+
+### Why it asks for each permission
+
+https://immerse.talken.in/docs/#permissions
+
+| Permission | Used for |
+|---|---|
+| Access to all sites | Showing the switcher on whichever page you're on, and taking previews |
+| `tabs` | Listing, switching, closing and sleeping tabs |
+| `scripting` | Drawing the switcher on the page, and greying a sleeping tab's icon |
+| `storage` | Keeping previews in memory and saving settings |
+| `favicon` | Showing site icons |
+
+### Use it in Incognito
+
+https://immerse.talken.in/docs/#incognito
+
+Chrome keeps extensions out of Incognito unless you allow them. Open `chrome://extensions`, click **Details** on Immerse, and turn on **Allow in Incognito**. Previews are still kept in memory only.
+
+### Remove Immerse
+
+https://immerse.talken.in/docs/#remove
+
+Right-click its icon and choose **Remove from Chrome**. Sleeping tabs stay open and load normally when you click them.
+
+## Fix a problem
+
+### Alt+Q does nothing
+
+https://immerse.talken.in/docs/#shortcut-does-nothing
+
+1. Open `chrome://extensions/shortcuts` and check that Immerse has a shortcut. If the box is empty, another extension probably took Alt+Q first. Set it again there.
+2. If you also have the combined version from GitHub, turn one of the two off.
+3. Check that another program on your computer isn't using the same keys.
+
+### Cards show icons, not pictures
+
+https://immerse.talken.in/docs/#only-icons
+
+- Check that **Page previews** is on in the settings.
+- View the tab once, or use **Capture missing previews**.
+- Chrome's own pages always show an icon.
+
+### My previews disappeared
+
+https://immerse.talken.in/docs/#previews-disappeared
+
+They're kept in memory, so they're gone after you restart Chrome. Chrome also gives an extension 10 MB of this memory. If it fills up, Immerse clears all previews and starts again.
+
+### A preview looks out of date
+
+https://immerse.talken.in/docs/#old-preview
+
+Immerse takes a new screenshot only when it notices the page changed. Hover effects and canvas animations can slip past it. Visit the tab again to refresh its preview.
+
+### It opens as a separate window
+
+https://immerse.talken.in/docs/#opens-as-window
+
+That's expected on Chrome's own pages, the Chrome Web Store, and sites that refuse embedded content, such as WhatsApp Web. Immerse isn't allowed to draw there, so it opens a window. Everything works the same, a little slower.
+
+### A sleeping tab lost what I typed
+
+https://immerse.talken.in/docs/#lost-work
+
+Waking a tab loads its page again, so text that wasn't saved can't be brought back by Immerse. Save before you put a tab to sleep.
+
+### It feels slow
+
+https://immerse.talken.in/docs/#slow
+
+- Set the animation to **Swift** or **Instant**.
+- Put tabs you don't need to sleep.
+- Opening takes a moment longer when the cursor is in the address bar, because the page can't tell Immerse that Alt is down.
+
+### Edge, Brave, Firefox, Mac or phone
+
+https://immerse.talken.in/docs/#other-browsers
+
+Immerse is tested only in Chrome on Windows. Other Chromium browsers may work, but nobody has checked. Firefox and phones aren't supported.
+
+### Report a bug or suggest something
+
+https://immerse.talken.in/docs/#report
+
+[Open an issue on GitHub](https://github.com/Shashwat-Gupta57/Immerse/issues). Say what you did, what you expected, and what happened, with your Chrome version. Issues are public, so crop or blur screenshots.
+
+For a security problem, use **Report a vulnerability** on the repository's [Security tab](https://github.com/Shashwat-Gupta57/Immerse/security), which is private.
+
+## Site blocker
+
+### Get the site blocker
+
+https://immerse.talken.in/docs/#get-blocker
+
+It isn't in the Chrome Web Store yet. For now it's part of the combined version, which you install by hand.
+
+1. Download `immerse-1.3.1.zip` from [GitHub releases](https://github.com/Shashwat-Gupta57/Immerse/releases). Don't choose “Source code”.
+2. Extract it to a folder you'll keep. Chrome runs it from there.
+3. Open `chrome://extensions` and turn on **Developer mode**.
+4. Click **Load unpacked** and choose the folder that has `manifest.json` directly inside.
+
+It has its own tab switcher, so turn off the store version. Unlike the store version, it keeps previews on your disk and takes them without asking first. It doesn't update itself.
+
+### Block a site, or part of one
+
+https://immerse.talken.in/docs/#block-a-site
+
+Click the Immerse icon, then **Site Blocker**. Use the button for the site you're on, or type an address.
+
+- `youtube.com` blocks the whole site and its subdomains.
+- `reddit.com/r/all` blocks only that part.
+
+### Choose how a site can be unlocked
+
+https://immerse.talken.in/docs/#unlock-options
+
+Click **Open full settings** and switch options on for each site. Only those appear on the block page. With none on, there's no unlock button.
+
+| Option | Ends |
+|---|---|
+| Allow for minutes (1 to 240) | When the time is up. The toolbar icon counts down |
+| Allow this time | When that tab leaves the site or closes |
+| Allow today | At midnight |
+
+It's a help with habits, not parental control. Anyone using the browser can switch it off.
+
+### Design your own block page
+
+https://immerse.talken.in/docs/#block-page
+
+In the full settings, paste one complete HTML file under **Block pages**, check the preview, and click **Save**. To give one site its own page, turn on **Own block page** for it. **Copy AI instructions** copies a prompt you can give to an AI assistant with your idea.
+
+```
+<!doctype html>
+<title>Focus</title>
+<body style="margin:0;height:100vh;display:grid;place-items:center;background:#111;color:#eee">
+  <h1>Back to work. <span id="site"></span> can wait.</h1>
+  <script>document.getElementById('site').textContent = window.IMMERSE.site;</script>
+</body>
+```
+
+- Leave the bottom 64 pixels empty for Immerse's bar.
+- `window.IMMERSE.site` is the blocked site and `window.IMMERSE.url` the full address.
+- The page runs in a sandbox, with no access to the extension, cookies or storage. It can load files from the internet, so paste only pages you trust.
+
+## How it works inside
+
+### What it's built with
+
+https://immerse.talken.in/docs/#framework
+
+No framework. Immerse is a Manifest V3 Chrome extension in plain JavaScript, HTML and CSS. It has no dependencies and no build step, so the code in the repository is the code that runs.
+
+### What each file does
+
+https://immerse.talken.in/docs/#files
+
+These are in [`tab-switcher/`](https://github.com/Shashwat-Gupta57/Immerse/tree/main/tab-switcher).
+
+| File | Job |
+|---|---|
+| `manifest.json` | Name, permissions and default shortcuts |
+| `background.js` | The service worker: shortcuts, previews, opening the switcher, sleeping tabs, Ctrl+N |
+| `prewarm.js` | Runs on each page. Notices Alt or Ctrl and whether the page changed |
+| `switcher.html`, `switcher.js` | The switcher itself |
+| `popup.html`, `popup.js` | The settings panel |
+| `settings.js` | Defaults, colors and animations, shared by both |
+| `welcome.html`, `welcome.js` | The first page, which asks about previews |
+
+### Why it opens so fast
+
+https://immerse.talken.in/docs/#opening
+
+1. When Alt or Ctrl goes down, `prewarm.js` tells the background. You haven't pressed Q yet.
+2. The background takes a screenshot if the page changed. At the same time it loads the switcher into the page as an invisible frame.
+3. When Q arrives, the frame only has to be made visible.
+4. If Q never comes, as with Ctrl+C, the frame removes itself a second after you let go. It never takes focus.
+
+The screenshot always finishes before the switcher shows. Otherwise the switcher would be in its own preview.
+
+### How previews are made
+
+https://immerse.talken.in/docs/#preview-internals
+
+Immerse calls `chrome.tabs.captureVisibleTab`, shrinks the picture to 720 pixels wide and stores it as a JPEG in `chrome.storage.session`, which is memory only. Chrome allows two captures a second. Before saving, Immerse checks that the tab is still on the same address, so a picture can't end up on the wrong page.
+
+### How the cards are sized
+
+https://immerse.talken.in/docs/#layout-internals
+
+The switcher tries every possible number of columns and keeps the one with the largest cards that still fit. The frame is one element that moves with a CSS transform, which the graphics card handles cheaply.
+
+### How sleeping works
+
+https://immerse.talken.in/docs/#sleep-internals
+
+It uses Chrome's own `chrome.tabs.discard`. Just before that, Immerse swaps the page's icon for a grey copy. Chrome keeps the last icon of a discarded tab, so it stays grey until the page loads again.
+
+## Change the code
+
+### Run it from source
+
+https://immerse.talken.in/docs/#run-from-source
+
+```
+git clone https://github.com/Shashwat-Gupta57/Immerse.git
+```
+
+1. Open `chrome://extensions` and turn on **Developer mode**.
+2. Click **Load unpacked** and choose the `tab-switcher` folder.
+3. After an edit, click ↻ on the extension's card. If you changed `prewarm.js`, reload your open tabs too.
+
+### Run the tests
+
+https://immerse.talken.in/docs/#tests
+
+You need a recent Node (it's tested on 24) and Chrome on Windows in its usual place. The tests use a throwaway profile, never yours.
+
+```
+node tests/consent-e2e.mjs       # no screenshots without permission
+node tests/e2e.mjs               # the main switcher
+node tests/prewarm-e2e.mjs       # opening instantly
+node tests/rapid-e2e.mjs         # fast key presses
+node tests/actions-e2e.mjs       # close and sleep buttons
+node tests/ctrln-fade-e2e.mjs    # Ctrl+N and the fade-in
+```
+
+Run one at a time. They can't press Chrome's real shortcuts, so try Alt+Q by hand as well.
+
+### Contribute
+
+https://immerse.talken.in/docs/#contribute
+
+Bug reports and pull requests are welcome. Open an issue before a new feature so we can agree on it first. Keep changes small, avoid new permissions, and say which tests you ran. The details are in [CONTRIBUTING.md](https://github.com/Shashwat-Gupta57/Immerse/blob/main/CONTRIBUTING.md).
+
+### License
+
+https://immerse.talken.in/docs/#license
+
+Immerse is licensed under the [GNU AGPL, version 3 only](https://github.com/Shashwat-Gupta57/Immerse/blob/main/LICENSE). You can use, study, change and share it. If you distribute a changed version, or let people use one over a network, you have to offer them its source under the same license.
+
+### Point an AI assistant at Immerse
+
+https://immerse.talken.in/docs/#for-ai
+
+Give your assistant this address: `https://immerse.talken.in/llms.txt`
+
+It has everything on this page as plain text, plus notes on how this website is designed.
