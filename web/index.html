@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Immerse: a visual tab switcher for Chrome</title>
+<meta name="description" content="Alt+Tab for Chrome tabs. Hold Alt, tap Q, and see your open tabs as page previews, most recent first. Free and open source.">
+<link rel="canonical" href="https://shashwat-gupta57.github.io/Immerse/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shashwat-gupta57.github.io/Immerse/">
+<meta property="og:title" content="Immerse: a visual tab switcher for Chrome">
+<meta property="og:description" content="Hold Alt, tap Q, and see the tab before you switch to it.">
+<meta property="og:image" content="https://shashwat-gupta57.github.io/Immerse/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f8fb">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Immerse - Tab Switcher with Previews","applicationCategory":"BrowserApplication","operatingSystem":"Chrome 130 or newer","url":"https://shashwat-gupta57.github.io/Immerse/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="brand" href="#top"><img src="img/icon.svg" alt="" width="36" height="36">Immerse</a>
+  <nav aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="#yours">Colors</a>
+    <a href="#privacy">Privacy</a>
+    <a href="https://github.com/Shashwat-Gupta57/Immerse">GitHub</a>
+  </nav>
+  <a class="btn small" href="https://chromewebstore.google.com/detail/fhnjapmkllffdgbdkbogbcldiljnfadg"><span>Add to Chrome</span></a>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" data-section="hero">
+    <canvas class="threads" aria-hidden="true"></canvas>
+    <h1 class="wide"><span>See the tab before</span> <span>you switch to it.</span></h1>
+    <div class="hero-row">
+      <div class="intro">
+        <p>Immerse is Alt+Tab for your Chrome tabs. Your open pages appear as pictures, most recent first, and you land on the one you meant.</p>
+        <a class="btn" href="https://chromewebstore.google.com/detail/fhnjapmkllffdgbdkbogbcldiljnfadg"><span>Add to Chrome</span></a>
+        <div class="try">
+          <span class="key" id="altKey" aria-hidden="true">Alt</span>
+          <button class="key" id="qKey" type="button" aria-label="Tap Q to move through the demo tabs">Q</button>
+          <p>Try it here. Hold Alt and tap&nbsp;Q, or just tap this Q.</p>
+        </div>
+      </div>
+      <div class="screen-wrap">
+        <div class="screen" id="screen" role="group" aria-label="Demo of the tab switcher">
+          <div class="page" id="page"></div>
+          <div class="panel" id="heroPanel" data-stage></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="how" data-section="scene">
+    <div class="stage" data-stage>
+      <div class="row" aria-hidden="true">
+        <div class="win" data-art="plants"></div><div class="win" data-art="music"></div><div class="win"></div><div class="win" data-art="budget"></div><div class="win" data-art="recipe"></div>
+      </div>
+      <div class="night" aria-hidden="true">
+        <div class="stars"></div><div class="aurora"><i></i><i></i></div><div class="moon"></div>
+        <div class="ridges"></div>
+      </div>
+      <h2 class="steps">
+        <span class="step"><b>Hold Alt.</b> <small>Your tabs appear, the last one you used first.</small></span>
+        <span class="step"><b>Tap Q.</b> <small>The frame moves to the next tab with every tap.</small></span>
+        <span class="step"><b>Let go.</b> <small>You're on the page you picked.</small></span>
+      </h2>
+      <div class="keys" aria-hidden="true"><span class="key big" id="sAlt">Alt</span><span class="key big" id="sQ">Q</span></div>
+    </div>
+  </section>
+
+  <section class="sleep" id="sleep" data-section="sleep">
+    <div class="wrap" data-stage>
+      <div class="lede">
+        <h2 class="wide"><span>Let the quiet</span> <span>ones sleep.</span></h2>
+        <p>Click the moon on a card and Chrome frees that tab's memory. The tab stays in its place, turns grey, and reloads when you open it.</p>
+      </div>
+      <div class="sleepers" id="sleepers"></div>
+    </div>
+  </section>
+
+  <section class="fit" id="fit" data-section="fit">
+    <div class="wrap">
+      <h2 class="wide"><span>Three tabs or thirty,</span> <span>all on one screen.</span></h2>
+      <div class="fit-control">
+        <label for="count">Open tabs</label>
+        <input id="count" type="range" min="2" max="30" value="8">
+        <output id="countOut" for="count">8</output>
+      </div>
+      <div class="desk"><div class="panel" id="fitPanel" data-stage aria-hidden="true"></div></div>
+      <p class="after">Immerse picks the biggest previews that fit, so there is never anything to scroll.</p>
+    </div>
+  </section>
+
+  <section class="yours" id="yours" data-section="yours">
+    <div class="wrap" data-stage>
+      <div class="lede">
+        <h2 class="wide"><span>Pick a color.</span> <span>Change the room.</span></h2>
+        <p>These are the real settings from the extension. Here they recolor this whole page, so scroll around after you choose.</p>
+      </div>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="What to color">
+          <button type="button" data-role="tint" aria-pressed="true">Frame</button>
+          <button type="button" data-role="glow" aria-pressed="false">Glow</button>
+        </div>
+        <div class="swatches" id="swatches" role="group" aria-label="Colors"></div>
+        <p class="hint" id="motionLabel">How the frame moves</p>
+        <div class="chips" id="chips" role="group" aria-labelledby="motionLabel"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="privacy" id="privacy" data-section="privacy">
+    <div class="wrap" data-stage>
+      <div class="memory">
+        <div class="shots" id="shots" aria-hidden="true"></div>
+        <button class="btn" id="closeChrome" type="button"><span>Close Chrome</span></button>
+      </div>
+      <div class="lede">
+        <h2 class="wide"><span>Close Chrome,</span> <span>and it forgets.</span></h2>
+        <p>Previews are small screenshots, so Immerse asks before it takes any. They stay in your computer's memory, are never saved to disk, and are never sent anywhere.</p>
+        <p>There are no accounts, no ads and no tracking. You can <a href="https://github.com/Shashwat-Gupta57/Immerse">read the code</a> or the <a href="https://github.com/Shashwat-Gupta57/Immerse/blob/main/tab-switcher/PRIVACY.md">privacy policy</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="questions" data-section="faq">
+    <div class="wrap" data-stage>
+      <h2 class="wide"><span>Good to know</span></h2>
+      <div class="list">
+        <details name="faq" open><summary>Can I use Ctrl+Tab instead?</summary><p>Chrome keeps Ctrl+Tab for itself, so extensions can't have it. The default is Alt+Q, and you can change it at chrome://extensions/shortcuts.</p></details>
+        <details name="faq"><summary>Why does it need access to all sites?</summary><p>You can press the shortcut on any page, so the switcher has to be able to appear there. The same permission lets it take the previews, once you've allowed them.</p></details>
+        <details name="faq"><summary>Why does a tab show an icon and no preview?</summary><p>A tab gets its preview after you view it once. Chrome's own pages always show an icon.</p></details>
+        <details name="faq"><summary>Does it work on every page?</summary><p>Yes, with one difference. On Chrome's own pages and a few sites, the switcher opens as a separate window.</p></details>
+        <details name="faq"><summary>What do I need, and what does it cost?</summary><p>Chrome 130 or newer on a computer. It's free and open source under the AGPL-3.0 license.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="end" data-section="end">
+    <canvas class="threads" aria-hidden="true"></canvas>
+    <div class="wrap" data-stage>
+      <h2 class="wide"><span>Your last tab is</span> <span>one tap away.</span></h2>
+      <a class="btn large" id="endBtn" href="https://chromewebstore.google.com/detail/fhnjapmkllffdgbdkbogbcldiljnfadg"><span>Add to Chrome</span></a>
+      <p>Free, for Chrome on a computer.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a class="brand" href="#top"><img src="img/icon.svg" alt="" width="30" height="30">Immerse</a>
+  <nav aria-label="Footer">
+    <a href="https://github.com/Shashwat-Gupta57/Immerse">GitHub</a>
+    <a href="https://github.com/Shashwat-Gupta57/Immerse/wiki">Wiki</a>
+    <a href="https://github.com/Shashwat-Gupta57/Immerse/issues">Report a problem</a>
+    <a href="https://github.com/Shashwat-Gupta57/Immerse/blob/main/tab-switcher/PRIVACY.md">Privacy policy</a>
+  </nav>
+</footer>
+</body>
+</html>
