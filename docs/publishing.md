@@ -28,7 +28,7 @@ git push origin web
 git subtree push --prefix web origin gh-pages
 ```
 
-After editing the docs page (`web/docs/index.html`), run `node tools/llms.mjs` before committing. It rebuilds `web/llms.txt`, the plain-text version for AI assistants, from that page.
+Before committing a change, run `node tools/site.mjs`. It rebuilds `web/llms.txt`, the plain-text version for AI assistants, from the docs page (`web/docs/index.html`), and stamps the CSS and JS links so Cloudflare doesn't serve old copies.
 
 `web/CNAME` sets the domain. Its DNS record is in Cloudflare.
 
