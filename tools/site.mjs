@@ -45,18 +45,21 @@ This file is for AI assistants and anyone who prefers plain text. It covers what
 
 For questions about the look of immerse.talken.in, or for building something in a similar style.
 
-- Idea: a white gallery wall. One glowing frame, the same one the extension draws around the selected tab, travels through the whole site and settles on whatever matters in each section.
-- Colors: wall #F7F8FB, ink #15131F, soft text #5A576B, lines #DFE1EA, switcher panel #242426, night #0A1620. The frame is #A78BFA with a #22D3EE glow until the visitor picks other colors.
+- Idea: the name, taken literally. You start in a sunset sky above the sea. When the scroll story says "Let go", a window opens and you plunge through it. Scrolling takes you deeper, and the last section brings you back to the surface.
+- The frame: one glowing frame, the same one the extension draws around the selected tab, travels through the whole site and settles on whatever matters in each section. Under water it works like a lamp and lights the sea around it.
+- Colors: sunset #DC8D98, #FBB38F and #FFDBA8, ink #06282C, foam #F1FAF5, shallow water #0A6B6B, deep water #04202B, switcher panel #242426. The frame is #FBBF24 with a #F97316 glow until the visitor picks other colors.
 - Recoloring: the frame and glow are the CSS variables --tint and --glow, registered with @property so that a new color fades through the page. The 15 color choices are the extension's own.
-- Type: Mona Sans, a variable font, served from the site itself. Headlines use a wide cut (font-stretch around 120%) at weight 500 with tight spacing, and widen as they appear.
-- Hero: a working copy of the switcher. Lines drawn on a canvas run loosely across the page and gather at the selected card.
-- Scroll scene: "Hold Alt. Tap Q. Let go." is driven by scroll position. The last window opens into a full-screen night scene using clip-path, so it stays sharp. The mountains are layers that move at different speeds.
+- Type: Gloock, a high-contrast serif, for headlines, and Figtree for everything else. Both are served from the site itself. Headlines come into focus through a rippling SVG displacement filter, as if the water in front of them went still.
+- Background: one WebGL shader (sea.js) draws the sky, sun, waves, light rays, drifting specks and sea floor, and the crossings between them. On weak graphics it draws fewer pixels, then stops animating. Without WebGL the page uses plain gradients.
+- Hero: a working copy of the switcher, floating on the water.
+- Scroll scene: "Hold Alt. Tap Q. Let go." is driven by scroll position. The middle window is a hole in the sky that the shader fills with water, and it grows until it covers the screen.
+- Keys and color choices look like glass bubbles. Tabs that sleep sink a little. Previews that are forgotten shrink to a bubble and float off.
 - Tab count demo: the 2 to 30 tabs slider uses the same layout rule as the extension.
-- Pictures: the demo pages, mountains and stars are SVG made in code. There are no stock images.
-- Buttons: lean toward the pointer, light up under it, and get framed on hover.
+- Pictures: the demo pages are SVG made in code. There are no stock images.
+- Buttons: drift toward the pointer and fill with rising water on hover.
 - Motion: turned off or reduced for visitors whose system asks for less motion.
 - Built with: plain HTML, CSS and JavaScript. No framework, libraries or build step. The site's own code sets no cookies and has no analytics. Hosted on GitHub Pages behind Cloudflare.
-- Files: index.html, style.css and main.js for the home page; docs/ for the documentation.
+- Files: index.html, style.css, main.js and sea.js for the home page; docs/ for the documentation.
 
 ---
 
@@ -86,8 +89,9 @@ if (out.split('\n### ').length - 1 !== n(html)) throw new Error('a docs section 
 writeFileSync(new URL('llms.txt', web), intro + out);
 console.log(`web/llms.txt: ${n(html)} sections`);
 
-for (const page of ['index.html', 'docs/index.html']) {
+// main.js goes first: its import of sea.js is part of its own hash.
+for (const page of ['main.js', 'index.html', 'docs/index.html']) {
   const at = new URL(page, web);
-  writeFileSync(at, readFileSync(at, 'utf8').replace(/((?:href|src)=")([\w./-]+\.(?:css|js))(?:\?v=\w+)?"/g, (_, attr, file) =>
-    `${attr}${file}?v=${createHash('sha256').update(readFileSync(new URL(file, at), 'utf8').replace(/\r\n/g, '\n')).digest('hex').slice(0, 8)}"`));
+  writeFileSync(at, readFileSync(at, 'utf8').replace(/((?:href|src)="|from ')([\w./-]+\.(?:css|js))(?:\?v=\w+)?(["'])/g, (_, before, file, quote) =>
+    `${before}${file}?v=${createHash('sha256').update(readFileSync(new URL(file, at), 'utf8').replace(/\r\n/g, '\n')).digest('hex').slice(0, 8)}${quote}`));
 }

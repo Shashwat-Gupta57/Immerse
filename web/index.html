@@ -13,47 +13,43 @@
 <meta property="og:description" content="Hold Alt, tap Q, and see the tab before you switch to it.">
 <meta property="og:image" content="https://immerse.talken.in/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f7f8fb">
+<meta name="theme-color" content="#fbc9a3">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=04dd0aef">
+<link rel="preload" href="fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=27dd821f">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Immerse - Tab Switcher with Previews","applicationCategory":"BrowserApplication","operatingSystem":"Chrome 130 or newer","url":"https://immerse.talken.in/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-<script type="module" src="main.js?v=36667412"></script>
+<script type="module" src="main.js?v=658fbdca"></script>
 </head>
 <body>
+<canvas id="sea" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
-  <a class="brand" href="#top"><img src="img/icon.svg" alt="" width="36" height="36">Immerse</a>
   <nav aria-label="Main">
     <a href="#how">How it works</a>
     <a href="#yours">Colors</a>
     <a href="#privacy">Privacy</a>
     <a href="docs/">Docs</a>
-    <a href="https://github.com/Shashwat-Gupta57/Immerse">GitHub</a>
   </nav>
+  <a class="brand" href="#top"><img src="img/icon.svg" alt="" width="34" height="34">Immerse</a>
   <a class="btn small" href="https://chromewebstore.google.com/detail/fhnjapmkllffdgbdkbogbcldiljnfadg"><span>Add to Chrome</span></a>
 </header>
 
 <main id="main">
   <section class="hero" id="top" data-section="hero">
-    <canvas class="threads" aria-hidden="true"></canvas>
     <h1 class="wide"><span>See the tab before</span> <span>you switch to it.</span></h1>
-    <div class="hero-row">
-      <div class="intro">
-        <p>Immerse is Alt+Tab for your Chrome tabs. Your open pages appear as pictures, most recent first, and you land on the one you meant.</p>
-        <a class="btn" href="https://chromewebstore.google.com/detail/fhnjapmkllffdgbdkbogbcldiljnfadg"><span>Add to Chrome</span></a>
-        <div class="try">
-          <span class="key" id="altKey" aria-hidden="true">Alt</span>
-          <button class="key" id="qKey" type="button" aria-label="Tap Q to move through the demo tabs">Q</button>
-          <p>Try it here. Hold Alt and tap&nbsp;Q, or just tap this Q.</p>
-        </div>
+    <p class="intro">Immerse is Alt+Tab for your Chrome tabs. Your open pages appear as pictures, most recent first, and you land on the one you meant.</p>
+    <div class="act">
+      <a class="btn" href="https://chromewebstore.google.com/detail/fhnjapmkllffdgbdkbogbcldiljnfadg"><span>Add to Chrome</span></a>
+      <div class="try">
+        <span class="key" id="altKey" aria-hidden="true">Alt</span>
+        <button class="key" id="qKey" type="button" aria-label="Tap Q to move through the demo tabs">Q</button>
+        <p>Try it here. Hold Alt and tap&nbsp;Q, or just tap this Q.</p>
       </div>
-      <div class="screen-wrap">
-        <div class="screen" id="screen" role="group" aria-label="Demo of the tab switcher">
-          <div class="page" id="page"></div>
-          <div class="panel" id="heroPanel" data-stage></div>
-        </div>
-      </div>
+    </div>
+    <div class="screen" id="screen" role="group" aria-label="Demo of the tab switcher">
+      <div class="page" id="page"></div>
+      <div class="panel" id="heroPanel" data-stage></div>
     </div>
   </section>
 
@@ -62,10 +58,7 @@
       <div class="row" aria-hidden="true">
         <div class="win" data-art="plants"></div><div class="win" data-art="music"></div><div class="win"></div><div class="win" data-art="budget"></div><div class="win" data-art="recipe"></div>
       </div>
-      <div class="night" aria-hidden="true">
-        <div class="stars"></div><div class="aurora"><i></i><i></i></div><div class="moon"></div>
-        <div class="ridges"></div>
-      </div>
+      <div class="rim" aria-hidden="true"></div>
       <h2 class="steps">
         <span class="step"><b>Hold Alt.</b> <small>Your tabs appear, the last one you used first.</small></span>
         <span class="step"><b>Tap Q.</b> <small>The frame moves to the next tab with every tap.</small></span>
@@ -101,8 +94,8 @@
   <section class="yours" id="yours" data-section="yours">
     <div class="wrap" data-stage>
       <div class="lede">
-        <h2 class="wide"><span>Pick a color.</span> <span>Change the room.</span></h2>
-        <p>These are the real settings from the extension. Here they recolor this whole page, so scroll around after you choose.</p>
+        <h2 class="wide"><span>Pick a color.</span> <span>Light the water.</span></h2>
+        <p>These are the real settings from the extension. Here they change the light on this whole page, so scroll around after you choose.</p>
       </div>
       <div class="controls">
         <div class="seg" role="group" aria-label="What to color">
@@ -148,8 +141,7 @@
   </section>
 
   <section class="end" data-section="end">
-    <canvas class="threads" aria-hidden="true"></canvas>
-    <div class="wrap" data-stage>
+    <div class="shore" data-stage>
       <h2 class="wide"><span>Your last tab is</span> <span>one tap away.</span></h2>
       <a class="btn large" id="endBtn" href="https://chromewebstore.google.com/detail/fhnjapmkllffdgbdkbogbcldiljnfadg"><span>Add to Chrome</span></a>
       <p>Free, for Chrome on a computer.</p>
