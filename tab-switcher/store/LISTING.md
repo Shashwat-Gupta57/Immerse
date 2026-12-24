@@ -47,7 +47,7 @@ Open source: https://github.com/Shashwat-Gupta57/Immerse
 | Small promo tile (optional) | `promo-440x280.png` |
 | Marquee tile, video | Leave empty |
 | Official URL | None |
-| Homepage URL | `https://github.com/Shashwat-Gupta57/Immerse` |
+| Homepage URL | `https://immerse.talken.in` |
 | Support URL | `https://github.com/Shashwat-Gupta57/Immerse/issues` |
 | Mature content | No |
 
