@@ -6,7 +6,7 @@
     <a href="https://immerse.talken.in"><b>Website</b></a> ·
     <a href="https://chromewebstore.google.com/detail/fhnjapmkllffdgbdkbogbcldiljnfadg">Chrome Web Store</a> ·
     <a href="https://github.com/Shashwat-Gupta57/Immerse/releases">Download</a> ·
-    <a href="https://github.com/Shashwat-Gupta57/Immerse/blob/main/docs/README.md">Docs</a> ·
+    <a href="https://immerse.talken.in/docs/">Docs</a> ·
     <a href="https://github.com/Shashwat-Gupta57/Immerse/blob/main/PRIVACY.md">Privacy</a> ·
     <a href="https://github.com/Shashwat-Gupta57/Immerse/issues">Report a bug</a>
   </p>

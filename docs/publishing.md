@@ -28,6 +28,8 @@ git push origin web
 git subtree push --prefix web origin gh-pages
 ```
 
+After editing the docs page (`web/docs/index.html`), run `node tools/llms.mjs` before committing. It rebuilds `web/llms.txt`, the plain-text version for AI assistants, from that page.
+
 `web/CNAME` sets the domain. Its DNS record is in Cloudflare.
 
 ## Rules that shaped the Tab switcher
