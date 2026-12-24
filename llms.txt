@@ -49,7 +49,7 @@ For questions about the look of immerse.talken.in, or for building something in 
 - Pictures: the demo pages, mountains and stars are SVG made in code. There are no stock images.
 - Buttons: lean toward the pointer, light up under it, and get framed on hover.
 - Motion: turned off or reduced for visitors whose system asks for less motion.
-- Built with: plain HTML, CSS and JavaScript. No framework, libraries, build step, cookies or analytics code. Hosted on GitHub Pages behind Cloudflare.
+- Built with: plain HTML, CSS and JavaScript. No framework, libraries or build step. The site's own code sets no cookies and has no analytics. Hosted on GitHub Pages behind Cloudflare.
 - Files: index.html, style.css and main.js for the home page; docs/ for the documentation.
 
 ---
