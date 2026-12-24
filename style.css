@@ -186,6 +186,7 @@ input[type=range]:active::-webkit-slider-thumb { scale: 1.12; }
 .faq { padding: 18vh 0; }
 .faq .wrap { display: grid; grid-template-columns: 1fr 1.5fr; gap: clamp(40px, 7vw, 120px); align-items: start; }
 .faq .wide { font-size: clamp(2.1rem, 3.6vw, 3.6rem); }
+.faq .lede .btn { margin-top: 32px; }
 .list { display: grid; gap: 14px; }
 details { padding: 0 28px; border-radius: 16px; transition: background .3s; }
 details[open] { background: #fff; }

@@ -1,0 +1,6 @@
+# Everyone is welcome, AI assistants included.
+# Plain-text guide to Immerse for AI assistants: https://immerse.talken.in/llms.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://immerse.talken.in/sitemap.xml
